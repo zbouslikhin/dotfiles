@@ -351,11 +351,11 @@
     "zaid-mods": {
       "flake": false,
       "locked": {
-        "lastModified": 1796050863,
-        "narHash": "sha256-go2h5hGX5M0107V9cVzwgva4AO+atSpwIlXZkgmDn+0=",
+        "lastModified": 1796080792,
+        "narHash": "sha256-3akXXKjCkgJbOrRJsd4zjD4z4BxS36W/ZjQXnMOktzk=",
         "ref": "refs/heads/main",
-        "rev": "7139fe4548fde6569cb4228df7fd08e310ee219e",
-        "revCount": 130,
+        "rev": "b08b9d45c1c97d4edd41d0213543af68ddc7d50a",
+        "revCount": 132,
         "type": "git",
         "url": "ssh://git@github.com/zbouslikhin/zaid-mods"
       },
