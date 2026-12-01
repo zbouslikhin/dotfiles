@@ -8,6 +8,7 @@
     ./zoxide/config.nix
     ./fzf/config.nix
     ./git/config.nix
+    ./gh/config.nix
     ./exa/config.nix
     ./ripgrep/config.nix
     ./wget/config.nix
