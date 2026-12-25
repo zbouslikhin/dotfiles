@@ -11,4 +11,3 @@ wget = { os = ["linux", "macos"] }
 "apt:unzip" = "latest"
 "apt:wl-clipboard" = "latest"
 "apt:xclip" = "latest"
-"brew-cask:font-hack-nerd-font" = { os = ["linux", "macos"] }

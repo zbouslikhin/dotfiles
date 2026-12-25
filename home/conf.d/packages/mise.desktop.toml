@@ -1,6 +1,7 @@
 #:schema https://mise.jdx.dev/schema/mise.json
 # Apps for a real Ubuntu desktop; WSL uses the Windows ones.
 [bootstrap.packages]
+"brew-cask:font-hack-nerd-font" = "latest"
 "snap:brave" = "latest"
 "snap:code" = { classic = true }
 "snap:obsidian" = { classic = true }

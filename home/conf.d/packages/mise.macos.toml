@@ -1,5 +1,6 @@
 #:schema https://mise.jdx.dev/schema/mise.json
 [bootstrap.packages]
+"brew-cask:font-hack-nerd-font" = "latest"
 "brew-cask:brave-browser" = "latest"
 "brew-cask:google-chrome" = "latest"
 "brew-cask:spotify" = "latest"
