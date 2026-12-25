@@ -1,0 +1,36 @@
+#:schema https://mise.jdx.dev/schema/mise.json
+# Apps for a new PC. "latest" accepts whatever version is installed; `mise run upgrade` moves them.
+# Deleting a line doesn't uninstall the app.
+[bootstrap.packages]
+# Everyday
+"winget:7zip.7zip" = "latest"
+"winget:Anki.Anki" = "latest"
+"winget:AnyDesk.AnyDesk" = "latest"
+"winget:Brave.Brave" = "latest"
+"winget:Flow-Launcher.Flow-Launcher" = "latest"
+"winget:Obsidian.Obsidian" = "latest"
+"winget:Skillbrains.Lightshot" = "latest"
+"winget:Spotify.Spotify" = "latest"
+# Development; command-line tools come from [tools]
+"winget:Docker.DockerDesktop" = "latest"
+"winget:dorssel.usbipd-win" = "latest"
+"winget:Git.Git" = "latest"
+"winget:Microsoft.PowerShell" = "latest"
+"winget:Microsoft.VisualStudioCode" = "latest"
+"winget:Microsoft.WindowsTerminal" = "latest"
+# Maker and CAD
+"winget:ArduinoSA.IDE.stable" = "latest"
+"winget:Autodesk.Fusion" = "latest"
+"winget:Creality.CrealityPrint" = "latest"
+"winget:FreeCAD.FreeCAD" = "latest"
+"winget:KiCad.KiCad" = "latest"
+"winget:Prusa3D.PrusaSlicer" = "latest"
+"winget:SoftFever.OrcaSlicer" = "latest"
+"winget:bherbruck.SolidCraft" = "latest"
+# Media and games
+"winget:Blizzard.BattleNet" = "latest"
+"winget:Elgato.StreamDeck" = "latest"
+"winget:EpicGames.EpicGamesLauncher" = "latest"
+"winget:FocusriteAudioEngineeringLtd.FocusriteControl" = "latest"
+"winget:Inkscape.Inkscape" = "latest"
+"winget:Valve.Steam" = "latest"

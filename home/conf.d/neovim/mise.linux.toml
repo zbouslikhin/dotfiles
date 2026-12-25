@@ -1,0 +1,6 @@
+#:schema https://mise.jdx.dev/schema/mise.json
+[tools."github:cmhughes/latexindent.pl"]
+version = "latest"
+asset_pattern = "latexindent-linux"
+rename_exe = "latexindent"
+os = ["linux/x64"]

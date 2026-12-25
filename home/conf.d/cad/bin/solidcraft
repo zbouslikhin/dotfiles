@@ -1,0 +1,7 @@
+#!/bin/sh
+# SolidCraft's window, listening on 7878 so agents' work shows in it, unless told another port.
+app="$(mise where github:tangency-labs/solidcraft)/bin/solidcraft"
+for arg in "$@"; do
+  case "$arg" in --control | --control=*) exec "$app" "$@" ;; esac
+done
+exec "$app" --control 7878 "$@"

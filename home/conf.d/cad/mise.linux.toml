@@ -1,0 +1,38 @@
+#:schema https://mise.jdx.dev/schema/mise.json
+# The CAD tools product-design drives, pinned, from the vendors' release files:
+# - SolidCraft: its MCP server, `solidcraft-cli mcp`, is what agents design in; `solidcraft` opens
+#   the window (bin/solidcraft);
+# - FreeCAD 1.1's own Python as `freecad-python` (bin/freecad-python), which the product-design
+#   engine runs on. It needs 1.1.
+# Headless, SolidCraft's pictures need SOLIDCRAFT_GPU=cpu. Register the MCP server once:
+#   claude mcp add -s user solidcraft -e SOLIDCRAFT_GPU=cpu -- solidcraft-cli mcp
+[tools."github:tangency-labs/solidcraft"]
+version = "0.49.1"
+filter_bins = ["solidcraft-cli"] # `solidcraft` is ours, below
+asset_pattern = "solidcraft-0.49.1-linux-x86_64.tar.gz"
+checksum = "sha256:1a99be684b5b86efa31b3c2671872b666b5e755dc18484bcb525600a0ff59daa"
+os = ["linux/x64"]
+
+[tools."github:FreeCAD/FreeCAD"]
+version = "1.1.0"
+asset_pattern = "FreeCAD_1.1.0-Linux-x86_64-py311.AppImage"
+checksum = "sha256:ef85f171f2d09eec93f358bc49c1730d33f72bfbd353e6465609b30e45acf2f0"
+os = ["linux/x64"]
+# Unpack the AppImage: only its Python is used.
+postinstall = '''
+cd "$MISE_TOOL_INSTALL_PATH"
+app=$(find . -maxdepth 2 -type f -size +100M | head -n1)
+chmod +x "$app"
+"$app" --appimage-extract >/dev/null
+rm "$app"
+'''
+
+[bootstrap.packages]
+"apt:libxkbcommon-x11-0" = "latest" # SolidCraft's window loads it at run time
+
+[dotfiles]
+"~/.local/bin/solidcraft" = "bin/solidcraft"
+"~/.local/bin/freecad-python" = "bin/freecad-python"
+
+[env]
+FREECAD_PYTHON = "{{ env.HOME }}/.local/bin/freecad-python"

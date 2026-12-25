@@ -1,0 +1,33 @@
+name: check
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: jdx/mise-action@v5
+      - run: mise run check
+  dry-run:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      MISE_CONFIG_DIR: ${{ github.workspace }}/home
+      MISE_GITHUB_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: jdx/mise-action@v5
+        with:
+          install: false
+      # bootstrap.ps1 does this on a new PC.
+      - if: runner.os == 'Windows'
+        run: winget list --id Git.Git --exact --accept-source-agreements
+      - run: mise bootstrap --dry-run --yes --force-dotfiles
+        working-directory: ${{ runner.temp }}

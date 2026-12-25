@@ -1,0 +1,10 @@
+#:schema https://mise.jdx.dev/schema/mise.json
+# Terminal rewrites its settings file, so only the keys in settings.json here are ours. The colour
+# scheme is a fragment, a file Terminal reads and never writes.
+[dotfiles]
+"~/AppData/Local/Packages/Microsoft.WindowsTerminal_8wekyb3d8bbwe/LocalState/settings.json/dotfiles" = { source = "settings.json", merge = true, format = "jsonc" }
+"~/AppData/Local/Microsoft/Windows Terminal/Fragments/dotfiles/scheme.json" = { source = "scheme.json", mode = "copy" }
+
+[tasks."setup:font"]
+description = "Install Hack Nerd Font for this user"
+run = "bun '{{ config_root }}/setup.ts'"

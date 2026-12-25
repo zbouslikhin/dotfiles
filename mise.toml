@@ -1,0 +1,41 @@
+#:schema https://mise.jdx.dev/schema/mise.json
+# For working on this repo: checks and git hooks. The machine's setup is in home/.
+[tools]
+bun = "latest"
+shellcheck = "latest"
+taplo = "latest"
+
+[tasks.check]
+description = "Every check: types, lint, format, schema, shell scripts and tests"
+depends = ["check:*"]
+
+# Once, before the checks that need it: they run at the same time.
+[tasks.packages]
+hide = true
+run = "bun install --frozen-lockfile --silent"
+
+[tasks."check:types"]
+depends = ["packages"]
+run = "bunx --bun tsc"
+
+[tasks."check:lint"]
+depends = ["packages"]
+run = "bunx --bun biome ci"
+
+[tasks."check:toml"]
+run = ["taplo lint", "taplo fmt --check"]
+
+[tasks."check:shell"]
+run = "shellcheck bootstrap.sh .githooks/pre-commit home/conf.d/cad/bin/*"
+
+[tasks."check:test"]
+depends = ["packages"]
+run = "bun test"
+
+[tasks.fix]
+description = "Format and apply safe lint fixes"
+run = ["bun install --silent", "bunx --bun biome check --write", "taplo fmt"]
+
+[tasks.hooks]
+description = "Run the checks before each commit"
+run = "git config core.hooksPath .githooks"

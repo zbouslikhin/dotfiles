@@ -1,0 +1,20 @@
+#:schema https://mise.jdx.dev/schema/mise.json
+[bootstrap.packages]
+"apt:zsh" = "latest"
+
+# zsh plugins, pinned: they run in every shell. .zshrc sources them.
+[bootstrap.repos]
+"~/.local/share/zsh/oh-my-zsh" = { url = "https://github.com/ohmyzsh/ohmyzsh.git", ref = "97e11051e2f8053b1d694788d1cb4b0dbb1e2365", filter = "blob:none" }
+"~/.local/share/zsh/zsh-autosuggestions" = { url = "https://github.com/zsh-users/zsh-autosuggestions.git", ref = "v0.7.1", filter = "blob:none" }
+"~/.local/share/zsh/zsh-vi-mode" = { url = "https://github.com/jeffreytse/zsh-vi-mode.git", ref = "v0.12.0", filter = "blob:none" }
+"~/.local/share/zsh/fzf-tab" = { url = "https://github.com/Aloxaf/fzf-tab.git", ref = "190500bf1de6a89416e2a74470d3b5cceab102ba", filter = "blob:none" }
+"~/.local/share/zsh/zsh-history-substring-search" = { url = "https://github.com/zsh-users/zsh-history-substring-search.git", ref = "47a7d416c652a109f6e8856081abc042b50125f4", filter = "blob:none" }
+"~/.local/share/zsh/zsh-syntax-highlighting" = { url = "https://github.com/zsh-users/zsh-syntax-highlighting.git", ref = "db6cac391bee957c20ff3175b2f03c4817253e60", filter = "blob:none" }
+
+[dotfiles]
+"~/.zshenv" = ".zshenv"
+"~/.zprofile" = ".zprofile"
+"~/.zshrc" = ".zshrc"
+
+[bootstrap.user]
+login_shell = "/bin/zsh"
