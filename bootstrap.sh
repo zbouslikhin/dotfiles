@@ -83,6 +83,8 @@ fi
 info "Applying the setup"
 cd "$HOME"
 mise bootstrap --yes --force-dotfiles
+# Downloads are over 1 GB and not needed again.
+mise cache clear
 
 # --- 7. Claude Code add-ons that need the tools above ---------------------------
 # File tree side pane (public mod). HTTPS, not the owner/repo shorthand, which clones over SSH

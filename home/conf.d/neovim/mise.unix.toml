@@ -1,3 +1,7 @@
 #:schema https://mise.jdx.dev/schema/mise.json
 [dotfiles]
 "~/.config/nvim" = { source = "lazyvim" }
+
+[tasks."setup:neovim"]
+description = "Install the Neovim plugins at their pinned versions on a new machine"
+run = "bun '{{ config_root }}/setup.ts'"
