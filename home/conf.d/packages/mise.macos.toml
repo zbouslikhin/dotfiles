@@ -1,0 +1,6 @@
+#:schema https://mise.jdx.dev/schema/mise.json
+[bootstrap.packages]
+"brew-cask:brave-browser" = "latest"
+"brew-cask:google-chrome" = "latest"
+"brew-cask:spotify" = "latest"
+"brew-cask:the-unarchiver" = "latest"

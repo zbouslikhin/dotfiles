@@ -1,0 +1,4 @@
+# Read before any other mise config. Turns on the per-platform files: mise.linux.toml,
+# mise.macos.toml, mise.windows.toml and mise.wsl.toml load only where they apply.
+# Desktop Linux adds env = ["desktop"] in miserc.local.toml (bootstrap.sh writes it).
+auto_env = true

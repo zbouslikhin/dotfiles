@@ -1,0 +1,3 @@
+#!/bin/sh
+# Turned on by `mise run hooks`.
+exec mise run check

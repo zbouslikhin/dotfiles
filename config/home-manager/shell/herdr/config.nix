@@ -13,7 +13,7 @@
 
   xdg.configFile = {
     herdr = {
-      source = config.lib.file.mkOutOfStoreSymlink "${hmDir}/shell/herdr/herdr";
+      source = config.lib.file.mkOutOfStoreSymlink "${hmDir}/../../home/conf.d/herdr/herdr";
     };
   };
 }

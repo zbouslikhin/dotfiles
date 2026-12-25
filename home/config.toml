@@ -1,0 +1,38 @@
+#:schema https://mise.jdx.dev/schema/mise.json
+# The machine's setup. bootstrap.sh links this folder to ~/.config/mise, so it is mise's global
+# config. Each folder in conf.d is one program or topic, with its config files next to it.
+min_version = "2026.12.0"
+
+[settings]
+# "latest" means latest when installed. Nothing moves until you run `mise run upgrade`.
+idiomatic_version_file_enable_tools = ["node"]
+
+# Per-machine switches; override them in config.local.toml, which is not committed.
+[vars]
+claude_mods = "true" # the private zaid-mods repo
+streamdeck = "true" # the Claude Agents Stream Deck plugin (WSL)
+chromium = "true" # copy the browser extensions to Windows (WSL)
+
+[tools]
+bun = "latest" # runs the setup scripts
+carapace = "latest"
+eza = "latest"
+fzf = "latest"
+gh = "latest"
+node = "lts"
+"npm:npkill" = "latest"
+"npm:prettier" = "latest"
+ripgrep = "latest"
+starship = "latest"
+uv = "latest"
+yazi = "latest"
+zoxide = "latest"
+
+# What mise can't declare: each module adds its own setup:<name> task.
+[tasks.bootstrap]
+description = "Run every module's setup script"
+depends = ["setup:*"]
+
+[tasks.upgrade]
+description = "Upgrade every tool and system package that isn't pinned"
+run = "mise bootstrap --upgrade --yes"

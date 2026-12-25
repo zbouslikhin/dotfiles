@@ -1,0 +1,8 @@
+#:schema https://mise.jdx.dev/schema/mise.json
+# Apps for a real Ubuntu desktop; WSL uses the Windows ones.
+[bootstrap.packages]
+"snap:brave" = "latest"
+"snap:code" = { classic = true }
+"snap:obsidian" = { classic = true }
+"snap:spotify" = "latest"
+"apt:wireguard" = "latest"

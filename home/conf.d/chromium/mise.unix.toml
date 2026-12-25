@@ -1,0 +1,4 @@
+#:schema https://mise.jdx.dev/schema/mise.json
+# Unpacked extensions for Brave and Chrome, at a fixed place to load them from by hand.
+[dotfiles]
+"~/.local/share/chromium-extensions" = "extensions"

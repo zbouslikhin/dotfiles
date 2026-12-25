@@ -1,0 +1,3 @@
+#:schema https://mise.jdx.dev/schema/mise.json
+[dotfiles]
+"~/.config/nvim" = { source = "lazyvim" }

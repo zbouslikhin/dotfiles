@@ -29,7 +29,7 @@
 
   xdg.configFile = {
     zellij = {
-      source = config.lib.file.mkOutOfStoreSymlink "${hmDir}/shell/zellij/zellij";
+      source = config.lib.file.mkOutOfStoreSymlink "${hmDir}/../../home/conf.d/zellij/zellij";
     };
   };
 }
