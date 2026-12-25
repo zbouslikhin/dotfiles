@@ -1,7 +1,6 @@
 # dotfiles
 
-One [mise](https://mise.jdx.dev) setup for WSL, macOS and Ubuntu, used in place from the clone.
-Native Windows apps and configs are next.
+One [mise](https://mise.jdx.dev) setup for Windows, WSL, macOS and Ubuntu, used in place from the clone.
 
 ## New machine
 
@@ -16,6 +15,11 @@ It installs or updates WSL (approve one admin prompt), installs Ubuntu, creates 
 Linux bootstrap inside it. Ubuntu uses public DNS (1.1.1.1), not the DNS Windows relays, which can
 stop answering; internal names on a VPN or company network will not resolve in WSL. If WSL needs a
 Windows restart, restart and run it again.
+
+It then sets up Windows itself from a second clone, `%USERPROFILE%\dotfiles`: apps, PowerShell 7,
+Terminal, Neovim and VS Code. Turn on Developer Mode first (Settings, search "developer"), or single
+files such as the PowerShell profile are copied instead of linked. To set up only WSL, run
+`$env:DOTFILES_WINDOWS = 'false'` before it.
 
 **macOS / Linux:**
 ```bash

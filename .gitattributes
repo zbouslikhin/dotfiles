@@ -7,3 +7,5 @@
 *.lua text eol=lf
 .zsh* text eol=lf
 home/conf.d/cad/bin/* text eol=lf
+*.json text eol=lf
+*.ps1 text eol=lf
