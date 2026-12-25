@@ -12,8 +12,10 @@
 # Ubuntu, not NixOS). Headless, SolidCraft's pictures need SOLIDCRAFT_GPU=cpu (llvmpipe takes minutes).
 # The MCP server is registered once, at user scope:
 #   claude mcp add -s user solidcraft -e SOLIDCRAFT_GPU=cpu -- solidcraft-cli mcp
+# It drives the open SolidCraft window when the app listens on 127.0.0.1:7878, and runs headless
+# when it doesn't. `solidcraft` here opens the window listening there, so agents' work shows in it.
 let
-  solidcraft = pkgs.stdenvNoCC.mkDerivation rec {
+  solidcraft-dist = pkgs.stdenvNoCC.mkDerivation rec {
     pname = "solidcraft";
     version = "0.49.1";
     src = pkgs.fetchurl {
@@ -30,6 +32,25 @@ let
       mkdir -p $out
       cp -r "$root"/. $out/
       runHook postInstall
+    '';
+  };
+
+  # The window loads libxkbcommon-x11 at run time, which Ubuntu doesn't install (the app panics
+  # without it), and listens on 7878 unless told another --control port.
+  solidcraft-window = pkgs.writeShellScript "solidcraft" ''
+    export LD_LIBRARY_PATH=${pkgs.libxkbcommon}/lib''${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}
+    for arg in "$@"; do
+      case "$arg" in --control | --control=*) exec ${solidcraft-dist}/bin/solidcraft "$@" ;; esac
+    done
+    exec ${solidcraft-dist}/bin/solidcraft --control 7878 "$@"
+  '';
+
+  solidcraft = pkgs.symlinkJoin {
+    name = "solidcraft-${solidcraft-dist.version}";
+    paths = [ solidcraft-dist ];
+    postBuild = ''
+      rm $out/bin/solidcraft
+      cp ${solidcraft-window} $out/bin/solidcraft
     '';
   };
 

@@ -241,8 +241,7 @@
         "home-manager": "home-manager",
         "mac-app-util": "mac-app-util",
         "nixpkgs": "nixpkgs_5",
-        "streamdeck-workflow": "streamdeck-workflow",
-        "zaid-mods": "zaid-mods"
+        "streamdeck-workflow": "streamdeck-workflow"
       }
     },
     "rust-overlay": {
@@ -346,22 +345,6 @@
         "owner": "numtide",
         "repo": "treefmt-nix",
         "type": "github"
-      }
-    },
-    "zaid-mods": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1794439620,
-        "narHash": "sha256-DBmDFmPPul9q6ryRjbtd/HCrNWpITQs51pidklPyV0Y=",
-        "ref": "refs/heads/main",
-        "rev": "b5903c57a0b4081b6f336d7139ecbad2ed3c7728",
-        "revCount": 45,
-        "type": "git",
-        "url": "ssh://git@github.com/zbouslikhin/zaid-mods"
-      },
-      "original": {
-        "type": "git",
-        "url": "ssh://git@github.com/zbouslikhin/zaid-mods"
       }
     }
   },
