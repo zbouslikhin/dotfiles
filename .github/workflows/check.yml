@@ -26,5 +26,8 @@ jobs:
       - uses: jdx/mise-action@v5
         with:
           install: false
+      # bootstrap.ps1 does this on a new PC.
+      - if: runner.os == 'Windows'
+        run: winget list --id Git.Git --exact --accept-source-agreements
       - run: mise bootstrap --dry-run --yes --force-dotfiles
         working-directory: ${{ runner.temp }}

@@ -9,11 +9,18 @@ taplo = "latest"
 description = "Every check: types, lint, format, schema, shell scripts and tests"
 depends = ["check:*"]
 
+# Once, before the checks that need it: they run at the same time.
+[tasks.packages]
+hide = true
+run = "bun install --frozen-lockfile --silent"
+
 [tasks."check:types"]
-run = "bun install --frozen-lockfile --silent && bunx --bun tsc"
+depends = ["packages"]
+run = "bunx --bun tsc"
 
 [tasks."check:lint"]
-run = "bun install --frozen-lockfile --silent && bunx --bun biome ci"
+depends = ["packages"]
+run = "bunx --bun biome ci"
 
 [tasks."check:toml"]
 run = ["taplo lint", "taplo fmt --check"]
@@ -22,7 +29,8 @@ run = ["taplo lint", "taplo fmt --check"]
 run = "shellcheck bootstrap.sh .githooks/pre-commit home/conf.d/cad/bin/*"
 
 [tasks."check:test"]
-run = "bun install --frozen-lockfile --silent && bun test"
+depends = ["packages"]
+run = "bun test"
 
 [tasks.fix]
 description = "Format and apply safe lint fixes"
