@@ -55,13 +55,16 @@ everywhere (`home/config.toml`); the default Python comes from uv (`home/conf.d/
 project, pin a version with `mise use node@22` (or `python@3.13`, `go@latest`, `rust@stable`...),
 which writes `mise.toml`.
 
-## Chromium extensions
+## Browser extensions
 
-Source: `home/conf.d/chromium/extensions`. `mise bootstrap` puts them in
-`%LOCALAPPDATA%\chromium-extensions` (WSL) or `~/.local/share/chromium-extensions`.
+`mise bootstrap` adds Bitwarden and Tabs to Obsidian to Helium, the main browser, on macOS and Windows.
+Restart Helium, then approve each once per profile. The list is in `home/conf.d/browser-extensions/setup.ts`.
 
-Once per browser: `brave://extensions` → Developer mode → **Load unpacked** → pick the folder.
-After a change: `mise bootstrap` (WSL only), then reload the extension.
+Brave gets no setup. On Windows it reads the same registry keys, so it lists both too, turned off.
+
+Tabs to Obsidian's source is in `home/conf.d/chromium/extensions`. After a change, raise `version` in its
+`manifest.json`, run `mise bootstrap` and restart Helium. Its signing key is made on each machine, in
+`~/.local/share/tabs-to-obsidian`; keep it, or the extension comes back as a new one.
 
 ## Stream Deck
 
