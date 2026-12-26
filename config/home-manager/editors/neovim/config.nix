@@ -27,7 +27,7 @@
 
   xdg.configFile = {
     nvim = {
-      source = config.lib.file.mkOutOfStoreSymlink "${hmDir}/editors/neovim/lazyvim";
+      source = config.lib.file.mkOutOfStoreSymlink "${hmDir}/../../home/conf.d/neovim/lazyvim";
     };
   };
 }

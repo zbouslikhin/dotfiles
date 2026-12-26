@@ -13,7 +13,7 @@ lib.mkIf pkgs.stdenv.isLinux {
 
   xdg.configFile = {
     alacritty = {
-      source = config.lib.file.mkOutOfStoreSymlink "${hmDir}/terminals/alacritty/alacritty";
+      source = config.lib.file.mkOutOfStoreSymlink "${hmDir}/../../home/conf.d/alacritty/alacritty";
     };
   };
 

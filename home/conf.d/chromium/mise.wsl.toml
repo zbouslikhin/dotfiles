@@ -1,0 +1,6 @@
+#:schema https://mise.jdx.dev/schema/mise.json
+# Windows Brave can't rely on \\wsl.localhost (it fails when WSL isn't running), so they are copied
+# to %LOCALAPPDATA%\chromium-extensions.
+[tasks."setup:chromium"]
+description = "Copy the browser extensions to Windows"
+run = "bun '{{ config_root }}/setup.ts' {{ vars.chromium }}"

@@ -1,0 +1,10 @@
+#:schema https://mise.jdx.dev/schema/mise.json
+# macOS preferences. The Dock, Finder and open apps show a change after they restart.
+[bootstrap.settings.macos.defaults.NSGlobalDomain]
+AppleInterfaceStyle = "Dark"
+
+[bootstrap.settings.macos.defaults."com.apple.dock"]
+autohide = true
+
+[bootstrap.settings.macos.defaults."com.apple.finder"]
+ShowPathbar = true

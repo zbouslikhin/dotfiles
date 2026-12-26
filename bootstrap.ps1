@@ -4,7 +4,51 @@
 #
 # Installs or updates WSL (one admin prompt), installs Ubuntu, creates your Linux user
 # (Linux asks for its password), turns on systemd, then runs bootstrap.sh inside it.
-# Set $env:DOTFILES_BRANCH first to use another branch.
+# Then sets up Windows itself: apps, PowerShell, Terminal, Neovim and VS Code.
+# Optional, set first:
+#   $env:DOTFILES_BRANCH   another branch
+#   $env:DOTFILES_WINDOWS  'false' sets up WSL only
+
+# Windows' own clone: its programs can't rely on files inside WSL.
+function Install-WindowsSide([string]$branch) {
+  foreach ($id in 'Git.Git', 'jdx.mise') {
+    & winget.exe list --id $id --exact --accept-source-agreements *> $null
+    if ($LASTEXITCODE -ne 0) {
+      Write-Host "==> Installing $id"
+      & winget.exe install --id $id --exact --silent --accept-source-agreements --accept-package-agreements
+      if ($LASTEXITCODE -ne 0) { throw "Could not install $id." }
+    }
+  }
+  # Programs installed just now are not on this window's PATH yet.
+  $env:Path = [Environment]::GetEnvironmentVariable('Path', 'Machine') + ';' + [Environment]::GetEnvironmentVariable('Path', 'User')
+
+  $clone = Join-Path $HOME 'dotfiles'
+  if (Test-Path (Join-Path $clone '.git')) {
+    & git.exe -C $clone pull --ff-only
+  } else {
+    & git.exe clone --branch $branch https://github.com/zbouslikhin/dotfiles.git $clone
+    if ($LASTEXITCODE -ne 0) { throw 'Could not clone the dotfiles.' }
+    & git.exe -C $clone remote set-url --push origin git@github.com:zbouslikhin/dotfiles.git
+  }
+
+  # home\ becomes mise's global config. A junction needs no admin rights.
+  $config = Join-Path $HOME '.config\mise'
+  $source = Join-Path $clone 'home'
+  if ((Get-Item $config -Force -ErrorAction SilentlyContinue).Target -ne $source) {
+    if (Test-Path $config) { Rename-Item $config "mise.backup-$(Get-Date -Format yyyyMMddHHmmss)" }
+    New-Item -ItemType Directory -Force (Split-Path $config) | Out-Null
+    New-Item -ItemType Junction -Path $config -Target $source | Out-Null
+  }
+
+  Write-Host '==> Applying the Windows setup (installers may ask for admin rights)'
+  Push-Location $HOME
+  try {
+    & mise.exe bootstrap --yes --force-dotfiles
+    if ($LASTEXITCODE -ne 0) { throw 'mise bootstrap failed; see above. Run the same command again to retry.' }
+  } finally {
+    Pop-Location
+  }
+}
 
 function Install-Dotfiles {
   $env:WSL_UTF8 = '1'  # plain text from wsl.exe, not UTF-16
@@ -59,6 +103,7 @@ function Install-Dotfiles {
   } finally {
     Root "rm -f $sudoers"
   }
+  if ($env:DOTFILES_WINDOWS -ne 'false') { Install-WindowsSide $branch }
   Write-Host "==> Done. Open Ubuntu from the Start menu; it starts in zsh."
 }
 

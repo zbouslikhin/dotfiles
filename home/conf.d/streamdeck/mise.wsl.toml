@@ -1,0 +1,4 @@
+#:schema https://mise.jdx.dev/schema/mise.json
+[tasks."setup:streamdeck"]
+description = "Install the Claude Agents Stream Deck plugin on Windows"
+run = "bun '{{ config_root }}/setup.ts' {{ vars.streamdeck }}"

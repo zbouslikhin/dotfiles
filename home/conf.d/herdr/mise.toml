@@ -1,0 +1,4 @@
+#:schema https://mise.jdx.dev/schema/mise.json
+# Multiplexer for coding agents, used next to zellij; .zshrc skips zellij inside it.
+[tools]
+herdr = "latest"

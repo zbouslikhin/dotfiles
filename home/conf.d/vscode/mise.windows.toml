@@ -1,0 +1,4 @@
+#:schema https://mise.jdx.dev/schema/mise.json
+# Only these keys are ours. The rest of the file stays on the machine: extensions keep tokens in it.
+[dotfiles]
+"~/AppData/Roaming/Code/User/settings.json/dotfiles" = { source = "settings.json", merge = true, format = "jsonc" }

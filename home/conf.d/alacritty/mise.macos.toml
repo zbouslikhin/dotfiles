@@ -1,0 +1,6 @@
+#:schema https://mise.jdx.dev/schema/mise.json
+[bootstrap.packages]
+"brew-cask:alacritty" = "latest"
+
+[dotfiles]
+"~/.config/alacritty" = "alacritty"

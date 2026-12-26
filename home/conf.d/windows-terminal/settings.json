@@ -1,0 +1,16 @@
+{
+  "copyFormatting": "none",
+  "copyOnSelect": false,
+  "profiles": {
+    "defaults": {
+      "bellStyle": "none",
+      "colorScheme": "One Half Dark (modded)",
+      "font": {
+        "face": "Hack Nerd Font",
+        "size": 11,
+        "weight": "thin"
+      },
+      "useAcrylic": true
+    }
+  }
+}

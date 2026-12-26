@@ -1,0 +1,4 @@
+#:schema https://mise.jdx.dev/schema/mise.json
+[tasks."setup:claude-mods"]
+description = "Pull the latest Claude Code mods and install them"
+run = "bun '{{ config_root }}/setup.ts' {{ vars.claude_mods }}"

@@ -1,0 +1,18 @@
+#:schema https://mise.jdx.dev/schema/mise.json
+[bootstrap.packages]
+# tree and wget: system Homebrew works; git is provided by Xcode CLT.
+"brew:tree" = "latest"
+"brew:wget" = "latest"
+"brew-cask:font-hack-nerd-font" = "latest"
+"brew-cask:brave-browser" = "latest"
+"brew-cask:google-chrome" = "latest"
+"brew-cask:helium-browser" = "latest"
+"brew-cask:spotify" = "latest"
+"brew-cask:the-unarchiver" = "latest"
+"brew-cask:anki" = "latest"
+"brew-cask:anydesk" = "latest"
+"brew-cask:obsidian" = "latest"
+"brew-cask:shottr" = "latest"
+"brew:jq" = "latest" # mas needs it; macOS 14 has none
+"brew:mas" = "latest" # installs the mas: entries
+"mas:1451685025" = "latest" # WireGuard; needs a signed-in App Store

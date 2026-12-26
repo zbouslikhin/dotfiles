@@ -10,7 +10,7 @@
 # Unpacked extensions for Brave/Chrome. Browsers only load these by hand (Load unpacked),
 # so a switch just puts them at a fixed place to load them from.
 let
-  extensions = "${hmDir}/apps/chromium/extensions";
+  extensions = "${hmDir}/../../home/conf.d/chromium/extensions";
 in
 if wsl then
   {

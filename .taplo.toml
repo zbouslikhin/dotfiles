@@ -1,0 +1,4 @@
+include = ["*.toml", "home/*.toml", "home/conf.d/*/*.toml"]
+[formatting]
+column_width = 120
+align_comments = false
