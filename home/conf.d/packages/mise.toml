@@ -1,9 +1,9 @@
 #:schema https://mise.jdx.dev/schema/mise.json
 # System packages: apt on Ubuntu, Homebrew on macOS. Command-line tools belong in [tools].
 [bootstrap.packages]
-git = { os = ["linux", "macos"] }
-tree = { os = ["linux", "macos"] }
-wget = { os = ["linux", "macos"] }
+"apt:git" = "latest"
+"apt:tree" = "latest"
+"apt:wget" = "latest"
 "apt:clang" = "latest"
 "apt:make" = "latest"
 "apt:openssl" = "latest"

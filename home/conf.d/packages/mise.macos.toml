@@ -1,5 +1,8 @@
 #:schema https://mise.jdx.dev/schema/mise.json
 [bootstrap.packages]
+# tree and wget: system Homebrew works; git is provided by Xcode CLT.
+"brew:tree" = "latest"
+"brew:wget" = "latest"
 "brew-cask:font-hack-nerd-font" = "latest"
 "brew-cask:brave-browser" = "latest"
 "brew-cask:google-chrome" = "latest"
