@@ -28,5 +28,3 @@ linked to `~/.config/mise`, so it is mise's global config on every machine.
 
 The schema catches wrong keys and types, not misspelled package names; the dry run or
 `mise ls-remote <tool>` does.
-
-`config/home-manager` is the old Nix setup, kept until the move is finished. Don't extend it.

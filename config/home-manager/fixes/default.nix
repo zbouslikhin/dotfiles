@@ -1,5 +1,0 @@
-{
-  imports = [
-    ./ubuntu.nix
-  ];
-}

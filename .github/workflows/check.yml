@@ -16,7 +16,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
+        # No macOS: GitHub often has no free runner, which fails the whole check. Before merging a
+        # macOS change, run `mise bootstrap --dry-run` on a Mac.
+        os: [ubuntu-latest, windows-latest]
     runs-on: ${{ matrix.os }}
     env:
       MISE_CONFIG_DIR: ${{ github.workspace }}/home

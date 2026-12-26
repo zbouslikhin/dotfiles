@@ -15,7 +15,6 @@ return {
       typescript = { "prettier" },
       typescriptreact = { "prettier" },
       ["python"] = { "ruff_fix", "ruff_format", "ruff_organize_imports" },
-      nix = { "nixfmt" },
     },
     notify_on_error = true,
   },
