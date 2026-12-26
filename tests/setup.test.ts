@@ -1,8 +1,10 @@
 import { expect, test } from 'bun:test';
-import { mkdtemp, readdir, rm } from 'node:fs/promises';
+import { generateKeyPairSync } from 'node:crypto';
+import { mkdir, mkdtemp, readdir, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { $ } from 'bun';
+import { extensionId, isInstalled, request } from '../home/conf.d/browser-extensions/setup.ts';
 import { cloneOrPull, isEnabled } from '../home/lib/setup.ts';
 
 test('a switch is only ever true or false', () => {
@@ -27,6 +29,34 @@ test('cloneOrPull clones, then pulls, and says when it has no access', async () 
   } finally {
     await rm(root, { recursive: true });
   }
+});
+
+test('an extension is requested once, and never over one that is installed', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'dotfiles-test-'));
+  try {
+    const entry = { external_update_url: 'https://example.com/crx' };
+    expect(await request(`${root}/new`, 'abc', entry)).toBe(true);
+    expect(await Bun.file(`${root}/new/External Extensions/abc.json`).json()).toEqual(entry);
+    expect(await request(`${root}/new`, 'abc', entry)).toBe(false);
+
+    expect(await request(`${root}/new`, 'abc', { external_update_url: 'https://example.com/2' })).toBe(true);
+
+    await mkdir(`${root}/used/Profile 1/Extensions/abc`, { recursive: true });
+    expect(await isInstalled(`${root}/used`, 'abc')).toBe(true);
+    expect(await request(`${root}/used`, 'abc', entry)).toBe(false);
+    expect(await readdir(`${root}/used`)).toEqual(['Profile 1']);
+  } finally {
+    await rm(root, { recursive: true });
+  }
+});
+
+test('an extension id is 32 letters from a to p, and depends only on the key', () => {
+  const key = () =>
+    generateKeyPairSync('rsa', { modulusLength: 2048 }).privateKey.export({ type: 'pkcs8', format: 'pem' }).toString();
+  const mine = key();
+  expect(extensionId(mine)).toMatch(/^[a-p]{32}$/);
+  expect(extensionId(mine)).toBe(extensionId(mine));
+  expect(extensionId(key())).not.toBe(extensionId(mine));
 });
 
 test('every module folder holds a mise file', async () => {
