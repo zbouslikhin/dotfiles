@@ -11,7 +11,6 @@ return {
       markdown = { "prettier" },
       rust = { "rustfmt" },
       sh = { "shfmt" },
-      tex = { "latexindent" },
       typescript = { "prettier" },
       typescriptreact = { "prettier" },
       ["python"] = { "ruff_fix", "ruff_format", "ruff_organize_imports" },

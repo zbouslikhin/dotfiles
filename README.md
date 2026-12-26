@@ -51,8 +51,9 @@ pulled to its latest `main` on every run. Without access to it, set `claude_mods
 ## Languages
 
 mise manages language versions too, and reads asdf's `.tool-versions` files. Node LTS is the default
-everywhere (`home/config.toml`). In a project, pin a version with `mise use node@22` (or `python@3.13`,
-`go@latest`, `rust@stable`...), which writes `mise.toml`.
+everywhere (`home/config.toml`); the default Python comes from uv (`home/conf.d/python`). In a
+project, pin a version with `mise use node@22` (or `python@3.13`, `go@latest`, `rust@stable`...),
+which writes `mise.toml`.
 
 ## Chromium extensions
 

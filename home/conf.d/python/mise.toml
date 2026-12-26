@@ -1,0 +1,7 @@
+#:schema https://mise.jdx.dev/schema/mise.json
+# Python comes from uv, not mise: `python` and `python3` in ~/.local/bin. The Claude mods need 3.11
+# or newer; macOS ships 3.9. Without --upgrade, uv keeps any older Python it already has as the default.
+[tasks."setup:python"]
+description = "Install the latest Python with uv"
+run = "uv python install --default --upgrade"
+run_windows = ["uv python install --default --upgrade", "uv python update-shell"]
