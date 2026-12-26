@@ -25,6 +25,7 @@ node = "lts"
 "npm:prettier" = "latest"
 python = "latest" # the Claude mods need 3.11 or newer; macOS ships 3.9
 ripgrep = "latest"
+rust = "latest"
 starship = "latest"
 uv = "latest"
 yazi = "latest"
