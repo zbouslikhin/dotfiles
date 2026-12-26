@@ -16,12 +16,14 @@ chromium = "true" # copy the browser extensions to Windows (WSL)
 [tools]
 bun = "latest" # runs the setup scripts
 carapace = "latest"
+claude = "latest"
 eza = "latest"
 fzf = "latest"
 gh = "latest"
 node = "lts"
 "npm:npkill" = "latest"
 "npm:prettier" = "latest"
+python = "latest" # the Claude mods need 3.11 or newer; macOS ships 3.9
 ripgrep = "latest"
 starship = "latest"
 uv = "latest"
