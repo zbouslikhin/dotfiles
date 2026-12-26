@@ -5,3 +5,5 @@ home/conf.d/herdr/herdr/*
 node_modules/
 # Per-machine mise settings, written by bootstrap.sh.
 home/*.local.toml
+# Neovim and other programs write logs to the folder they run in.
+*.log
