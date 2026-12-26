@@ -72,8 +72,3 @@ development link is in its place.
 
 Each run takes the latest plugin. To turn it off on a machine, set `streamdeck = "false"` under `[vars]`
 in `home/config.local.toml`; the private repo is then never fetched.
-
-## The old Nix setup
-
-`config/home-manager` still works and links to the same config files. It goes once every machine has
-moved.

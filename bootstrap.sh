@@ -14,7 +14,7 @@ set -eu
 
 DOTFILES_DIR="${DOTFILES_DIR:-$HOME/dotfiles}"
 config="$HOME/.config/mise"
-export PATH="$HOME/.local/bin:$PATH"
+export PATH="$HOME/.local/bin:$PATH:/opt/homebrew/bin" # Homebrew: mise looks for `mas` there
 info() { printf '\033[0;34m==> %s\033[0m\n' "$*"; }
 
 # --- 1. SSH keys from Windows (WSL, first run only) -----------------------------
