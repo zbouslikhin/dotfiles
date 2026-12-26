@@ -25,7 +25,7 @@ files such as the PowerShell profile are copied instead of linked. To set up onl
 ```bash
 curl -L https://raw.githubusercontent.com/zbouslikhin/dotfiles/main/bootstrap.sh | sh
 ```
-It installs mise and Claude Code, copies your Windows SSH keys (WSL, if `~/.ssh` doesn't exist yet),
+It installs mise, copies your Windows SSH keys (WSL, if `~/.ssh` doesn't exist yet),
 clones the repo, links `home/` to `~/.config/mise`, applies it and makes zsh your login shell. Files
 in the way of a link are moved to `~/.local/state/mise/dotfiles-backups`. The options are at the top of
 `bootstrap.sh`.

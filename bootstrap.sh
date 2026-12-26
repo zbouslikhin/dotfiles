@@ -72,13 +72,7 @@ if [ ! -e "$config/config.local.toml" ]; then
   } >"$config/config.local.toml"
 fi
 
-# --- 5. Claude Code: Anthropic's installer, which keeps it up to date by itself --
-if ! command -v claude >/dev/null; then
-  info "Installing Claude Code"
-  curl -fsSL https://claude.ai/install.sh | bash
-fi
-
-# --- 6. Everything declared in home/ --------------------------------------------
+# --- 5. Everything declared in home/, Claude Code included ----------------------
 # Files in the way of a link are moved to ~/.local/state/mise/dotfiles-backups.
 info "Applying the setup"
 cd "$HOME"
@@ -86,12 +80,12 @@ mise bootstrap --yes --force-dotfiles
 # Downloads are over 1 GB and not needed again.
 mise cache clear
 
-# --- 7. Claude Code add-ons that need the tools above ---------------------------
+# --- 6. Claude Code add-ons that need the tools above ---------------------------
 # File tree side pane (public mod). HTTPS, not the owner/repo shorthand, which clones over SSH
 # when a key exists.
-claude plugin marketplace add https://github.com/data-goblin/claude-code-filetree.git ||
-  claude plugin marketplace update claude-code-filetree
-claude plugin install filetree@claude-code-filetree
+mise exec -- claude plugin marketplace add https://github.com/data-goblin/claude-code-filetree.git ||
+  mise exec -- claude plugin marketplace update claude-code-filetree
+mise exec -- claude plugin install filetree@claude-code-filetree
 # Lets herdr show each Claude session's state (adds a hook to ~/.claude/settings.json).
 mise exec -- herdr integration install claude
 
