@@ -21,17 +21,11 @@
 "winget:Microsoft.WindowsTerminal" = "latest"
 # Maker and CAD
 "winget:ArduinoSA.IDE.stable" = "latest"
-"winget:Autodesk.Fusion" = "latest"
 "winget:Creality.CrealityPrint" = "latest"
-"winget:FreeCAD.FreeCAD" = "latest"
 "winget:KiCad.KiCad" = "latest"
-"winget:Prusa3D.PrusaSlicer" = "latest"
-"winget:SoftFever.OrcaSlicer" = "latest"
 "winget:bherbruck.SolidCraft" = "latest"
 # Media and games
 "winget:Blizzard.BattleNet" = "latest"
 "winget:Elgato.StreamDeck" = "latest"
-"winget:EpicGames.EpicGamesLauncher" = "latest"
 "winget:FocusriteAudioEngineeringLtd.FocusriteControl" = "latest"
-"winget:Inkscape.Inkscape" = "latest"
 "winget:Valve.Steam" = "latest"
