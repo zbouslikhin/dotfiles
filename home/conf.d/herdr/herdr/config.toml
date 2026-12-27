@@ -5,12 +5,12 @@
 onboarding = false
 
 [keys]
-# Ctrl+b is zellij's tmux mode, so herdr uses Ctrl+a.
+# Ctrl+b scrolls a page up in Neovim, so herdr uses Ctrl+a.
 prefix = "ctrl+a"
-# New tab on Ctrl+t, like zellij's tab key; Ctrl+a c still works.
+# New tab on Ctrl+t; Ctrl+a c still works.
 new_tab = ["ctrl+t", "prefix+c"]
 
-# Same letters as zellij's pane mode; herdr's own keys still work.
+# Same letters as Rex's pane mode; herdr's own keys still work.
 split_vertical = ["prefix+r", "prefix+v"]        # new pane to the right
 split_horizontal = ["prefix+d", "prefix+minus"]  # new pane below (down)
 zoom = ["prefix+f", "prefix+z"]                  # fullscreen
@@ -18,5 +18,40 @@ resize_mode = "prefix+shift+r"                   # frees r for "right"
 reload_config = "prefix+shift+c"                 # config
 
 [ui]
-# New tabs open straight away, like zellij (rename later with Ctrl+a Shift+t).
+# New tabs open straight away (rename later with Ctrl+a Shift+t).
 prompt_new_tab_name = false
+
+# lazygit over the current pane, in its folder. Ctrl+a g is herdr's own "go to".
+[[keys.command]]
+key = "prefix+shift+l"
+type = "popup"
+command = 'cd "$HERDR_ACTIVE_PANE_CWD" && lazygit'
+width = "90%"
+height = "90%"
+
+# Ctrl+h/j/k/l between panes, tabs and Neovim splits, like Rex on macOS.
+[[keys.command]]
+key = "ctrl+h"
+type = "shell"
+command = "bun ~/.config/mise/conf.d/herdr/navigate.ts left"
+
+[[keys.command]]
+key = "ctrl+j"
+type = "shell"
+command = "bun ~/.config/mise/conf.d/herdr/navigate.ts down"
+
+[[keys.command]]
+key = "ctrl+k"
+type = "shell"
+command = "bun ~/.config/mise/conf.d/herdr/navigate.ts up"
+
+[[keys.command]]
+key = "ctrl+l"
+type = "shell"
+command = "bun ~/.config/mise/conf.d/herdr/navigate.ts right"
+
+# Neovim, Claude and a shell in a new tab.
+[[keys.command]]
+key = "prefix+t"
+type = "shell"
+command = "bun ~/.config/mise/conf.d/herdr/dev.ts"

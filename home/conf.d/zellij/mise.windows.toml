@@ -1,3 +1,4 @@
 #:schema https://mise.jdx.dev/schema/mise.json
+# Only the program: Windows has no config for it here.
 [tools]
 zellij = "latest"

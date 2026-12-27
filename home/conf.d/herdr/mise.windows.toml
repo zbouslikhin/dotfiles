@@ -1,0 +1,4 @@
+#:schema https://mise.jdx.dev/schema/mise.json
+# Multiplexer for coding agents. Only the program: Windows has no config for it here.
+[tools]
+herdr = "latest"

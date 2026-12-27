@@ -29,6 +29,11 @@ keybinds {
         //...
     }
 
+    // The inbox, from every mode: Neovim keeps zellij locked, so Ctrl+o i can't be reached there.
+    shared {
+        bind "Alt a" { ToggleSessionCard; }
+    }
+
     // Keybindings shared across all modes, except 'Locked'.
     shared_except "locked" {
         bind "Ctrl h" {
@@ -54,7 +59,10 @@ load_plugins {
 }
 
 theme "catppuccin-mocha"
-pane_frames false
+// A title line above each pane; it shows when an agent there works, waits or is done.
+pane_frames true
 simplified_ui true
 // No tip window at start. Set here so zellij doesn't rewrite this file to save the choice.
 show_startup_tips false
+// Nor the offer to install zellij as a desktop app.
+show_setup_screen false

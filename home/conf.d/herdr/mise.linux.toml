@@ -1,0 +1,7 @@
+#:schema https://mise.jdx.dev/schema/mise.json
+# On WSL and Ubuntu, next to zellij while deciding between them: run `herdr` to use it.
+[tools]
+herdr = "latest"
+
+[dotfiles]
+"~/.config/herdr" = { source = "herdr" }
