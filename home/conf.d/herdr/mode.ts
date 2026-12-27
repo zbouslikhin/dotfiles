@@ -240,9 +240,8 @@ async function press(key: string): Promise<boolean> {
   return false;
 }
 
-const { pane_id: startPane } = await focusedPane();
-if (await passThrough(startPane, mode.key)) {
-  if (queue.length > 0) await call('pane.send_text', { pane_id: startPane, text: queue.join('') });
+if (await passThrough(mode.key)) {
+  if (queue.length > 0) await call('pane.send_text', { pane_id: (await focusedPane()).pane_id, text: queue.join('') });
   process.exit(0);
 }
 draw(name.toUpperCase(), mode.hint);

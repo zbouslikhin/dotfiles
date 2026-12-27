@@ -34,6 +34,5 @@ if (key === 'ctrl+g') {
 } else {
   const run = KEYS[key];
   if (run === undefined) throw new Error(`No such key: ${key}`);
-  const pane = await focusedPane();
-  if (!(await passThrough(pane.pane_id, key))) await run(pane);
+  if (!(await passThrough(key))) await run(await focusedPane());
 }

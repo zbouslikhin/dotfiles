@@ -1,5 +1,6 @@
-// For the commands herdr's keys run (conf.d/herdr): herdr's socket API, which is quicker than its CLI
-// and can do more. `herdr api schema --json` lists the methods.
+// For the commands herdr's keys run (conf.d/herdr). `cli` for what herdr's CLI can do, and `call`, its
+// socket API, for the rest: `call` is quick too, but one in three waits 100 ms, which shows when moving.
+// `herdr api schema --json` lists the methods.
 import { existsSync } from 'node:fs';
 
 export type Direction = 'left' | 'down' | 'up' | 'right';
@@ -23,8 +24,20 @@ const socketPath = process.env['HERDR_SOCKET_PATH'] ?? '';
 /** Exists while Ctrl+g has our keys switched off. */
 export const lockFile = `${socketPath}.locked`;
 
-// While one of these is in front, our Ctrl and Alt keys go to it instead. Same list as Rex's.
-const PROGRAMS = ['vim', 'git', 'fzf', 'zoxide', 'atuin'];
+// While one of these is in front, our Ctrl and Alt keys go to it instead. Whole names, because Claude's
+// helpers share its pane and can be called, say, github-mcp-server.
+const PROGRAMS = /^(n?vim|vi|vimdiff|lazygit|fzf|zoxide|atuin)$/;
+
+export async function cli<Result>(...args: string[]): Promise<Result> {
+  const herdr = Bun.spawn([process.env['HERDR_BIN_PATH'] ?? 'herdr', ...args], { stdout: 'pipe', stderr: 'pipe' });
+  const [out, error, code] = await Promise.all([
+    new Response(herdr.stdout).text(),
+    new Response(herdr.stderr).text(),
+    herdr.exited,
+  ]);
+  if (code !== 0) throw new Error(`herdr ${args.join(' ')}: ${error || out}`);
+  return (out.trim() === '' ? undefined : JSON.parse(out).result) as Result;
+}
 
 export async function call<Result>(method: string, params: object = {}): Promise<Result> {
   if (socketPath === '') throw new Error('Not inside herdr');
@@ -54,25 +67,34 @@ export async function call<Result>(method: string, params: object = {}): Promise
 
 /** The pane that has the focus now. */
 export async function focusedPane(): Promise<Pane> {
-  return (await call<{ pane: Pane }>('pane.current')).pane;
+  return (await cli<{ pane: Pane }>('pane', 'current')).pane;
 }
 
 export function folderOf(pane: Pane): string {
   return pane.foreground_cwd ?? pane.cwd ?? process.cwd();
 }
 
-/** Types the key into the pane if the program there should have it, and says whether it did. */
-export async function passThrough(pane: string, key: string): Promise<boolean> {
-  type Processes = { process_info: { foreground_processes: { name: string }[] } };
-  const running = (await call<Processes>('pane.process_info', { pane_id: pane })).process_info.foreground_processes;
-  const taken = running.some(({ name }) => PROGRAMS.some((program) => name.includes(program)));
+type Processes = {
+  process_info: { foreground_process_group_id: number; foreground_processes: { pid: number; name: string }[] };
+};
+
+/** Types the key into the focused pane if the program there should have it, and says whether it did. */
+export async function passThrough(key: string): Promise<boolean> {
+  // Without a pane they mean the focused one.
+  const [{ pane_id }, { process_info }] = await Promise.all([focusedPane(), cli<Processes>('pane', 'process-info')]);
+  const taken = process_info.foreground_processes.some(
+    ({ pid, name }) =>
+      PROGRAMS.test(name) ||
+      // git only when it was started from the shell: Claude also runs it.
+      (name === 'git' && pid === process_info.foreground_process_group_id),
+  );
   if (!taken && !existsSync(lockFile)) return false;
-  await call('pane.send_keys', { pane_id: pane, keys: [key] });
+  await cli('pane', 'send-keys', pane_id, key);
   return true;
 }
 
 export async function tabsOf(workspace: string): Promise<Tab[]> {
-  return (await call<{ tabs: Tab[] }>('tab.list', { workspace_id: workspace })).tabs;
+  return (await cli<{ tabs: Tab[] }>('tab', 'list', '--workspace', workspace)).tabs;
 }
 
 /** Focuses the tab before or after the current one, going round at the ends. */
@@ -80,7 +102,7 @@ export async function focusNextTab(workspace: string, step: 1 | -1): Promise<voi
   const tabs = await tabsOf(workspace);
   const current = tabs.findIndex(({ focused }) => focused);
   const next = tabs[(current + step + tabs.length) % tabs.length];
-  if (next !== undefined && tabs.length > 1) await call('tab.focus', { tab_id: next.tab_id });
+  if (next !== undefined && tabs.length > 1) await cli('tab', 'focus', next.tab_id);
 }
 
 /** A new pane in the same folder: to the right, below, or whichever side has more room. */
