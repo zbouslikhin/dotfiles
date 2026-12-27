@@ -20,6 +20,7 @@ claude = "latest"
 eza = "latest"
 fzf = "latest"
 gh = "latest"
+lazygit = "latest" # Rex and herdr open it on Ctrl+p g
 node = "lts"
 "npm:npkill" = "latest"
 "npm:prettier" = "latest"

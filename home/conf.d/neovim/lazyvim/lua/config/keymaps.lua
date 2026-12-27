@@ -1,6 +1,13 @@
 -- Keymaps are automatically loaded on the VeryLazy event
 -- Default keymaps that are always set: https://github.com/LazyVim/LazyVim/blob/main/lua/lazyvim/config/keymaps.lua
 -- Add any additional keymaps here
+
+-- No lazygit inside Neovim: Rex and herdr open it over any pane (Ctrl+p g). LazyVim only sets these
+-- when lazygit is installed, hence the pcall.
+for _, key in ipairs({ "<leader>gg", "<leader>gG" }) do
+  pcall(vim.keymap.del, "n", key)
+end
+
 local nvGroup = vim.api.nvim_create_augroup("nv", {})
 vim.api.nvim_create_autocmd("LspAttach", {
   group = nvGroup,
