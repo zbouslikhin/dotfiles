@@ -1,5 +1,5 @@
 #:schema https://mise.jdx.dev/schema/mise.json
-# Rex, the terminal and multiplexer on macOS. The app is installed by hand. WSL and Ubuntu have zellij:
+# Rex, the terminal and multiplexer on macOS. The app is installed by hand. WSL and Ubuntu have herdr:
 # Rex has no app for Linux yet.
 [dotfiles]
 "~/.config/rex" = { source = "rex" }

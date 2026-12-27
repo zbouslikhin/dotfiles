@@ -1,38 +1,18 @@
-// navigate.ts left|down|up|right [--leave]
-// Ctrl+h/j/k/l in herdr: to the next pane, and past the left or right edge to the next tab. A
-// full-screen program gets the key instead; Neovim comes back with --leave at the edge of its splits.
-import { call, currentPane } from '../../lib/herdr.ts';
-
-const KEYS = { left: 'ctrl+h', down: 'ctrl+j', up: 'ctrl+k', right: 'ctrl+l' } as const;
-type Direction = keyof typeof KEYS;
-
-const PROGRAMS = ['vim', 'git', 'fzf', 'zoxide', 'atuin'];
-
-type Processes = { process_info: { foreground_processes: { name: string }[] } };
-type Edges = { edges: Record<Direction, boolean> };
-type Tabs = { tabs: { tab_id: string; focused: boolean }[] };
-
-function takesKeys(pane: string): boolean {
-  const running = call<Processes>('pane', 'process-info', '--pane', pane).process_info.foreground_processes;
-  return running.some(({ name }) => PROGRAMS.some((program) => name.includes(program)));
-}
-
-function focusNextTab(pane: string, step: 1 | -1): void {
-  const workspace = pane.split(':')[0] ?? '';
-  const { tabs } = call<Tabs>('tab', 'list', '--workspace', workspace);
-  const current = tabs.findIndex(({ focused }) => focused);
-  const next = tabs[(current + step + tabs.length) % tabs.length];
-  if (next !== undefined && tabs.length > 1) call('tab', 'focus', next.tab_id);
-}
+// navigate.ts left|down|up|right KEY|--leave
+// Ctrl or Alt+h/j/k/l in herdr: to the next pane, and past the left or right edge to the next tab. A
+// full-screen program gets KEY instead; Neovim comes back with --leave at the edge of its splits.
+import { call, type Direction, focusedPane, focusNextTab, passThrough } from '../../lib/herdr.ts';
 
 const direction = process.argv[2] as Direction;
-if (!(direction in KEYS)) throw new Error('Expected left, down, up or right');
-const pane = currentPane();
+const key = process.argv[3];
+if (!['left', 'down', 'up', 'right'].includes(direction) || key === undefined) {
+  throw new Error('Usage: navigate.ts left|down|up|right KEY|--leave');
+}
 
-if (process.argv[3] !== '--leave' && takesKeys(pane)) {
-  call('pane', 'send-keys', pane, KEYS[direction]);
-} else if (!call<Edges>('pane', 'edges', '--pane', pane).edges[direction]) {
-  call('pane', 'focus', '--direction', direction, '--pane', pane);
-} else if (direction === 'left' || direction === 'right') {
-  focusNextTab(pane, direction === 'left' ? -1 : 1);
+const { pane_id, workspace_id } = await focusedPane();
+if (key === '--leave' || !(await passThrough(pane_id, key))) {
+  const { edges } = await call<{ edges: Record<Direction, boolean> }>('pane.edges', { pane_id });
+  if (!edges[direction]) await call('pane.focus_direction', { direction, pane_id });
+  else if (direction === 'left') await focusNextTab(workspace_id, -1);
+  else if (direction === 'right') await focusNextTab(workspace_id, 1);
 }

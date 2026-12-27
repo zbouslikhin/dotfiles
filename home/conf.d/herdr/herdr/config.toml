@@ -7,19 +7,45 @@ onboarding = false
 [keys]
 # Ctrl+b scrolls a page up in Neovim, so herdr uses Ctrl+a.
 prefix = "ctrl+a"
-# New tab on Ctrl+t; Ctrl+a c still works.
-new_tab = ["ctrl+t", "prefix+c"]
-
-# Same letters as Rex's pane mode; herdr's own keys still work.
-split_vertical = ["prefix+r", "prefix+v"]        # new pane to the right
-split_horizontal = ["prefix+d", "prefix+minus"]  # new pane below (down)
-zoom = ["prefix+f", "prefix+z"]                  # fullscreen
-resize_mode = "prefix+shift+r"                   # frees r for "right"
-reload_config = "prefix+shift+c"                 # config
+# After Ctrl+a, the letters of Rex's pane mode; herdr's own keys still work. Ctrl+a ? lists them all.
+split_vertical = ["prefix+r", "prefix+v"] # new pane to the right
+split_horizontal = ["prefix+d", "prefix+minus"] # new pane below (down)
+zoom = ["prefix+f", "prefix+z"] # fullscreen
+resize_mode = "prefix+shift+r" # frees r for "right"
+reload_config = "prefix+shift+c" # config
 
 [ui]
 # New tabs open straight away (rename later with Ctrl+a Shift+t).
 prompt_new_tab_name = false
+# One line between panes and no frame around them.
+pane_gaps = false
+pane_outer_borders = false
+tab_bar_right = [
+  # Shown while Ctrl+g has our keys switched off (key.ts).
+  { type = "command", command = '[ ! -e "$HERDR_SOCKET_PATH.locked" ] || echo LOCKED', interval_seconds = 2 },
+  { type = "zoom" },
+  { type = "datetime", format = "%Y-%m-%d %H:%M" },
+]
+
+# The look of the old zellij setup: Catppuccin, and Nord for the bar.
+[theme]
+name = "catppuccin"
+
+[theme.custom]
+accent = "#EBCB8B" # active tab and pane
+panel_bg = "#2E3440" # the bar and popups
+surface0 = "#3B4252" # the other tabs' background
+overlay1 = "#88C0D0" # their names, and the clock
+overlay0 = "#616E88" # labels, and the line between panes
+surface_dim = "#3B4252" # the sidebar's edge
+text = "#E5E9F0"
+red = "#BF616A"
+green = "#A3BE8C"
+yellow = "#EBCB8B"
+blue = "#81A1C1"
+mauve = "#B48EAD"
+teal = "#88C0D0"
+peach = "#D08770"
 
 # lazygit over the current pane, in its folder. Ctrl+a g is herdr's own "go to".
 [[keys.command]]
@@ -29,29 +55,123 @@ command = 'cd "$HERDR_ACTIVE_PANE_CWD" && lazygit'
 width = "90%"
 height = "90%"
 
-# Ctrl+h/j/k/l between panes, tabs and Neovim splits, like Rex on macOS.
+# Rex's keys (rex/init.lua). First Ctrl or Alt+h/j/k/l: between panes, tabs and Neovim splits.
 [[keys.command]]
 key = "ctrl+h"
 type = "shell"
-command = "bun ~/.config/mise/conf.d/herdr/navigate.ts left"
+command = "bun ~/.config/mise/conf.d/herdr/navigate.ts left ctrl+h"
+description = "focus left"
 
 [[keys.command]]
 key = "ctrl+j"
 type = "shell"
-command = "bun ~/.config/mise/conf.d/herdr/navigate.ts down"
+command = "bun ~/.config/mise/conf.d/herdr/navigate.ts down ctrl+j"
+description = "focus down"
 
 [[keys.command]]
 key = "ctrl+k"
 type = "shell"
-command = "bun ~/.config/mise/conf.d/herdr/navigate.ts up"
+command = "bun ~/.config/mise/conf.d/herdr/navigate.ts up ctrl+k"
+description = "focus up"
 
 [[keys.command]]
 key = "ctrl+l"
 type = "shell"
-command = "bun ~/.config/mise/conf.d/herdr/navigate.ts right"
+command = "bun ~/.config/mise/conf.d/herdr/navigate.ts right ctrl+l"
+description = "focus right"
 
-# Neovim, Claude and a shell in a new tab.
 [[keys.command]]
-key = "prefix+t"
+key = "alt+h"
 type = "shell"
-command = "bun ~/.config/mise/conf.d/herdr/dev.ts"
+command = "bun ~/.config/mise/conf.d/herdr/navigate.ts left alt+h"
+description = "focus left"
+
+[[keys.command]]
+key = "alt+j"
+type = "shell"
+command = "bun ~/.config/mise/conf.d/herdr/navigate.ts down alt+j"
+description = "focus down"
+
+[[keys.command]]
+key = "alt+k"
+type = "shell"
+command = "bun ~/.config/mise/conf.d/herdr/navigate.ts up alt+k"
+description = "focus up"
+
+[[keys.command]]
+key = "alt+l"
+type = "shell"
+command = "bun ~/.config/mise/conf.d/herdr/navigate.ts right alt+l"
+description = "focus right"
+
+# The other keys without a mode.
+[[keys.command]]
+key = "alt+n"
+type = "shell"
+command = "bun ~/.config/mise/conf.d/herdr/key.ts alt+n"
+description = "new pane"
+
+[[keys.command]]
+key = "alt+f"
+type = "shell"
+command = "bun ~/.config/mise/conf.d/herdr/key.ts alt+f"
+description = "floating shell"
+
+[[keys.command]]
+key = "alt+i"
+type = "shell"
+command = "bun ~/.config/mise/conf.d/herdr/key.ts alt+i"
+description = "move tab left"
+
+[[keys.command]]
+key = "alt+o"
+type = "shell"
+command = "bun ~/.config/mise/conf.d/herdr/key.ts alt+o"
+description = "move tab right"
+
+[[keys.command]]
+key = "ctrl+g"
+type = "shell"
+command = "bun ~/.config/mise/conf.d/herdr/key.ts ctrl+g"
+description = "lock or unlock these keys"
+
+# The modes: the popup reads the next keys (mode.ts). It is one line high, plus its border.
+[[keys.command]]
+key = "ctrl+p"
+type = "popup"
+command = "exec bun ~/.config/mise/conf.d/herdr/mode.ts pane"
+width = 76
+height = 3
+description = "pane mode"
+
+[[keys.command]]
+key = "ctrl+t"
+type = "popup"
+command = "exec bun ~/.config/mise/conf.d/herdr/mode.ts tab"
+width = 76
+height = 3
+description = "tab mode"
+
+[[keys.command]]
+key = "ctrl+n"
+type = "popup"
+command = "exec bun ~/.config/mise/conf.d/herdr/mode.ts resize"
+width = 76
+height = 3
+description = "resize mode"
+
+[[keys.command]]
+key = "ctrl+s"
+type = "popup"
+command = "exec bun ~/.config/mise/conf.d/herdr/mode.ts scroll"
+width = 76
+height = 3
+description = "scroll mode"
+
+[[keys.command]]
+key = "ctrl+o"
+type = "popup"
+command = "exec bun ~/.config/mise/conf.d/herdr/mode.ts session"
+width = 76
+height = 3
+description = "session mode"

@@ -1,11 +1,10 @@
 # Tools on PATH first; everything below needs them.
 eval "$("$HOME/.local/bin/mise" activate zsh)"
 
-# Start zellij in a terminal, except on macOS, which has Rex. Not inside herdr (it sets HERDR_ENV=1) or
-# Rex (REX_BLOCK), which are multiplexers of their own.
-export ZELLIJ_AUTO_ATTACH=false ZELLIJ_AUTO_EXIT=false
-if [[ "$OSTYPE" != darwin* && -z "$HERDR_ENV$REX_BLOCK" ]]; then
-  eval "$(zellij setup --generate-auto-start zsh)"
+# Start herdr in a terminal, except on macOS, which has Rex. Not inside herdr (it sets HERDR_ENV=1) or
+# Rex (REX_BLOCK), nor for `zsh -c`. Detaching or quitting leaves this shell.
+if [[ "$OSTYPE" != darwin* && -z "$HERDR_ENV$REX_BLOCK$ZSH_EXECUTION_STRING" && -o interactive && -t 0 ]]; then
+  herdr
 fi
 
 typeset -U path cdpath fpath manpath

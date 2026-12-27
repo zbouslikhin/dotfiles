@@ -1,7 +1,11 @@
 #:schema https://mise.jdx.dev/schema/mise.json
-# On WSL and Ubuntu, next to zellij while deciding between them: run `herdr` to use it.
+# The multiplexer on WSL and Ubuntu; .zshrc starts it. macOS has Rex instead.
 [tools]
 herdr = "latest"
 
 [dotfiles]
 "~/.config/herdr" = { source = "herdr" }
+
+[tasks."setup:herdr"]
+description = "Let herdr open the popups in herdr-plugin.toml"
+run = "herdr plugin link '{{ config_root }}'"

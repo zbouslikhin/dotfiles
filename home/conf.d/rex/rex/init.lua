@@ -1,5 +1,5 @@
 -- Modal keys: Ctrl+p for panes, Ctrl+t for tabs, Ctrl+n to resize, Ctrl+s to scroll, Ctrl+o for
--- sessions. The letters are zellij's.
+-- sessions. herdr has the same keys on Linux (herdr/mode.ts).
 
 local TERMINAL = "com.superlogical.terminal"
 

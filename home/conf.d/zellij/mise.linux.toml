@@ -1,7 +1,0 @@
-#:schema https://mise.jdx.dev/schema/mise.json
-# The multiplexer on WSL and Ubuntu; .zshrc starts it. macOS has Rex instead.
-[tools]
-zellij = "latest"
-
-[dotfiles]
-"~/.config/zellij" = { source = "zellij" }

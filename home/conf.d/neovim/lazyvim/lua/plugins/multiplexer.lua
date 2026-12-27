@@ -1,15 +1,10 @@
--- Ctrl+h/j/k/l across Neovim splits and the panes of Rex (macOS), zellij or herdr (Linux). In none,
+-- Ctrl+h/j/k/l across Neovim splits and the panes of Rex (macOS) or herdr (Linux). In neither,
 -- LazyVim's own keys move between splits.
 local leave
-if vim.env.HERDR_ENV then -- first: herdr may run inside a zellij or Rex pane
+if vim.env.HERDR_ENV then -- first: herdr may run inside a Rex pane
   local script = vim.fn.expand("~/.config/mise/conf.d/herdr/navigate.ts")
   leave = function(direction)
     return { "bun", script, direction, "--leave" }
-  end
-elseif vim.env.ZELLIJ then
-  leave = function(direction)
-    local sideways = direction == "left" or direction == "right"
-    return { "zellij", "action", sideways and "move-focus-or-tab" or "move-focus", direction }
   end
 elseif vim.env.REX_BLOCK then
   leave = function(direction)
