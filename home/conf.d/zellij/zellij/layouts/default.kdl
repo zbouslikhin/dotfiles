@@ -94,7 +94,10 @@ layout {
         // zellij's own bar, not zjstatus: only this one shows which tab has an agent waiting, and how
         // many there are in all sessions.
         pane size=1 borderless=true {
-            plugin location="compact-bar"
+            // F1 lists the keys of the current mode.
+            plugin location="compact-bar" {
+                tooltip "F1"
+            }
         }
         children
     }

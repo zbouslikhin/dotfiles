@@ -1,0 +1,21 @@
+// Ctrl+t d: a new tab in the current pane's folder, with Neovim on the left, Claude top right and a
+// shell below it. Rex has the same one (rex/init.lua). Quitting Neovim or Claude leaves a shell.
+// `mise hook-env` gives Neovim and Claude the folder's own tools, as at a prompt.
+layout {
+    pane size=1 borderless=true {
+        plugin location="compact-bar" {
+            tooltip "F1"
+        }
+    }
+    pane split_direction="vertical" {
+        pane name="nvim" size="60%" focus=true command="zsh" close_on_exit=true {
+            args "-ic" "eval \"$(mise hook-env -s zsh)\"; nvim; exec zsh"
+        }
+        pane size="40%" {
+            pane size="65%" command="zsh" close_on_exit=true {
+                args "-ic" "eval \"$(mise hook-env -s zsh)\"; claude; exec zsh"
+            }
+            pane size="35%"
+        }
+    }
+}

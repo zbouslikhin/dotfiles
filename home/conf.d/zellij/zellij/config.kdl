@@ -1,5 +1,6 @@
 plugins {
-    // Define the "autolock" plugin.
+    // Define the "autolock" plugin: fresh2dev/zellij-autolock 0.2.2. Older ones miss programs that mise
+    // starts by full path; 0.3 replaces `triggers`.
     autolock location="file:~/.config/zellij/plugins/zellij-autolock.wasm" {
         // Enabled at start?
         is_enabled true
@@ -34,6 +35,11 @@ keybinds {
         bind "Alt a" { ToggleSessionCard; }
     }
 
+    // Neovim, Claude and a shell in a new tab (layouts/dev.kdl).
+    tab {
+        bind "d" { NewTab { layout "dev"; name "dev"; }; SwitchToMode "Normal"; }
+    }
+
     // Keybindings shared across all modes, except 'Locked'.
     shared_except "locked" {
         bind "Ctrl h" {
@@ -66,3 +72,5 @@ simplified_ui true
 show_startup_tips false
 // Nor the offer to install zellij as a desktop app.
 show_setup_screen false
+// Also what zellij calls an editor with a file open: without it `nvim FILE` is "vi" to autolock.
+scrollback_editor "nvim"

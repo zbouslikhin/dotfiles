@@ -86,7 +86,9 @@ mise cache clear
 mise exec -- claude plugin marketplace add https://github.com/data-goblin/claude-code-filetree.git ||
   mise exec -- claude plugin marketplace update claude-code-filetree
 mise exec -- claude plugin install filetree@claude-code-filetree
-# Lets herdr show each Claude session's state (adds a hook to ~/.claude/settings.json).
-mise exec -- herdr integration install claude
+# Lets herdr show each Claude session's state (adds a hook to ~/.claude/settings.json). macOS has no herdr.
+if [ "$(uname)" = Linux ]; then
+  mise exec -- herdr integration install claude
+fi
 
 info "Done. Open a new terminal. After editing home/, apply it with: mise bootstrap"
