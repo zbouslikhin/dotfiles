@@ -1,0 +1,21 @@
+#:schema https://mise.jdx.dev/schema/mise.json
+# Docker Engine inside WSL. Docker Desktop can't replace it: its host network is its own VM, so containers
+# there can't reach devices on this machine's network cards. Windows has Docker Desktop for Windows
+# containers; keep its WSL integration off for this distro, or both provide the `docker` command.
+[bootstrap.packages]
+"apt:docker-ce" = "latest"
+"apt:docker-ce-cli" = "latest"
+"apt:containerd.io" = "latest"
+"apt:docker-buildx-plugin" = "latest"
+"apt:docker-compose-plugin" = "latest"
+
+[bootstrap.apt.sources.docker]
+uris = "https://download.docker.com/linux/ubuntu"
+components = "stable"
+key = "https://download.docker.com/linux/ubuntu/gpg"
+fingerprint = "9DC8 5822 9FC7 DD38 854A E2D8 8D81 803C 0EBF CD88"
+
+# A task, because [bootstrap.users] needs the user's name written out.
+[tasks."setup:docker"]
+description = "Use Docker without sudo, from the next login"
+run = 'id -nG "$(id -un)" | grep -qw docker || sudo usermod -aG docker "$(id -un)"'

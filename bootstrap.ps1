@@ -8,6 +8,7 @@
 # Optional, set first:
 #   $env:DOTFILES_BRANCH   another branch
 #   $env:DOTFILES_WINDOWS  'false' sets up WSL only
+#   $env:DOTFILES_WSL      'false' sets up Windows only, and leaves WSL as it is
 
 # Windows' own clone: its programs can't rely on files inside WSL.
 function Install-WindowsSide([string]$branch) {
@@ -53,6 +54,12 @@ function Install-WindowsSide([string]$branch) {
 function Install-Dotfiles {
   $env:WSL_UTF8 = '1'  # plain text from wsl.exe, not UTF-16
   $branch = if ($env:DOTFILES_BRANCH) { $env:DOTFILES_BRANCH } else { 'main' }
+
+  if ($env:DOTFILES_WSL -eq 'false') {
+    Install-WindowsSide $branch
+    Write-Host '==> Done. Open a new terminal.'
+    return
+  }
 
   # Runs a command as root in Ubuntu. --exec skips WSL's own shell.
   function Root([string]$cmd) {

@@ -1,0 +1,15 @@
+#:schema https://mise.jdx.dev/schema/mise.json
+# Cloud and device-image tools for work. Loads only where miserc.local.toml has env = ["work"].
+[tools]
+ansible = "latest"
+aws-cli = "latest"
+packer = "latest"
+# Pinned: a newer Terraform upgrades the shared state for everyone.
+terraform = "1.12.2"
+
+# QEMU runs and builds ARM images; mise has no tool for it.
+[bootstrap.packages]
+"apt:qemu-system-arm" = "latest"
+"apt:qemu-user-static" = "latest"
+"apt:binfmt-support" = "latest" # runs ARM programs through qemu-user-static
+"apt:systemd-container" = "latest" # systemd-nspawn, to enter an ARM image

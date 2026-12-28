@@ -1,0 +1,10 @@
+#:schema https://mise.jdx.dev/schema/mise.json
+# Games and hobby apps, on Windows. Loads only where miserc.local.toml has env = ["personal"].
+[bootstrap.packages]
+"winget:Anki.Anki" = "latest"
+"winget:ArduinoSA.IDE.stable" = "latest"
+"winget:Blizzard.BattleNet" = "latest"
+"winget:Creality.CrealityPrint" = "latest"
+"winget:Elgato.StreamDeck" = "latest"
+"winget:FocusriteAudioEngineeringLtd.FocusriteControl" = "latest"
+"winget:Valve.Steam" = "latest"
