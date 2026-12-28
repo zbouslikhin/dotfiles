@@ -6,10 +6,15 @@ local TERMINAL = "com.superlogical.terminal"
 -- While one of these is in front, our Ctrl and Alt keys go to it instead.
 local AUTOLOCK = { "vim", "git", "fzf", "zoxide", "atuin", "herdr" }
 
-local locked = false -- toggled by Ctrl+g
+-- Except these, which work in Neovim too.
+local OVER_VIM = { ["ctrl+t"] = true, ["ctrl+p"] = true }
 
-local function passes_through(ctx)
-  if locked then
+-- The panes locked with Ctrl+g, by block ID. Per pane, because Rex shows no sign of a lock: a stray
+-- Ctrl+g (Claude's key for its editor) must not switch our keys off everywhere.
+local locked = {}
+
+local function passes_through(ctx, key)
+  if locked[ctx.block_id] then
     return true
   end
   local process = rex.block.call(TERMINAL, "process", { block_id = ctx.block_id })
@@ -22,7 +27,7 @@ local function passes_through(ctx)
   local name = process.foreground.name or ""
   for _, program in ipairs(AUTOLOCK) do
     if name:find(program, 1, true) then
-      return true
+      return not (program == "vim" and OVER_VIM[key])
     end
   end
   return false
@@ -31,7 +36,7 @@ end
 -- Bind a key that autolock and Ctrl+g can switch off, to a Lua function.
 local function bind(key, run)
   rex.bind(key, function(ctx)
-    if passes_through(ctx) then
+    if passes_through(ctx, key) then
       return false
     end
     run(ctx)
@@ -46,7 +51,7 @@ rex.action({
   title = "Run an Action Unless Locked",
   args = { key = "string", action = "string", args = "object?" },
   run = function(ctx, args)
-    if passes_through(ctx) then
+    if passes_through(ctx, args.key) then
       -- Ctrl+letter is the letter's low five bits; Alt+letter is Escape, then the letter.
       local modifier, letter = args.key:match("^(%a+)%+(%a)$")
       local data = modifier == "ctrl" and string.char(letter:byte() % 32) or "\27" .. letter
@@ -170,8 +175,8 @@ bind_action("alt+n", "pane.split.auto")
 bind_action("alt+f", "pane.new_floating")
 bind_action("alt+i", "client.tab.move", { direction = "backward" })
 bind_action("alt+o", "client.tab.move", { direction = "forward" })
-rex.bind("ctrl+g", function()
-  locked = not locked
+rex.bind("ctrl+g", function(ctx)
+  locked[ctx.block_id] = not locked[ctx.block_id] or nil
   return true
 end)
 

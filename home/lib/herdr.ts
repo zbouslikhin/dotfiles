@@ -26,7 +26,11 @@ export const lockFile = `${socketPath}.locked`;
 
 // While one of these is in front, our Ctrl and Alt keys go to it instead. Whole names, because Claude's
 // helpers share its pane and can be called, say, github-mcp-server.
-const PROGRAMS = /^(n?vim|vi|vimdiff|lazygit|fzf|zoxide|atuin)$/;
+const PROGRAMS = /^(lazygit|fzf|zoxide|atuin)$/;
+const VIM = /^(n?vim|vi|vimdiff)$/;
+
+// Except these, which work in Neovim too.
+const OVER_VIM = new Set(['ctrl+t', 'ctrl+p']);
 
 export async function cli<Result>(...args: string[]): Promise<Result> {
   const herdr = Bun.spawn([process.env['HERDR_BIN_PATH'] ?? 'herdr', ...args], { stdout: 'pipe', stderr: 'pipe' });
@@ -85,6 +89,7 @@ export async function passThrough(key: string): Promise<boolean> {
   const taken = process_info.foreground_processes.some(
     ({ pid, name }) =>
       PROGRAMS.test(name) ||
+      (VIM.test(name) && !OVER_VIM.has(key)) ||
       // git only when it was started from the shell: Claude also runs it.
       (name === 'git' && pid === process_info.foreground_process_group_id),
   );
