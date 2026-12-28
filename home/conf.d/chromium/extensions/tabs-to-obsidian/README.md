@@ -6,7 +6,7 @@ Saves the current tab, or every tab in the window, into Obsidian through the
 
 ## Setup
 
-1. **Obsidian**: install and enable **Local REST API**, copy its API key, set
+1. **Obsidian**: `mise bootstrap` adds **Local REST API**; copy its API key, set
    Advanced settings → Binding Host → `0.0.0.0`, then toggle the plugin off and on.
    In Docker, publish `27124:27124`.
 2. **Helium**: install it (see the dotfiles README).

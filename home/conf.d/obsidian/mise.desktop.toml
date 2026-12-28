@@ -1,0 +1,5 @@
+#:schema https://mise.jdx.dev/schema/mise.json
+# The app itself is in ../packages.
+[tasks."setup:obsidian"]
+description = "Add the Local REST API plugin to every Obsidian vault"
+run = "bun '{{ config_root }}/setup.ts'"
