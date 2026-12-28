@@ -13,6 +13,7 @@
 # Development; command-line tools come from [tools]
 "winget:Docker.DockerDesktop" = "latest"
 "winget:dorssel.usbipd-win" = "latest"
+"winget:gerardog.gsudo" = "latest" # sudo that can remember the approval, unlike Windows' own
 "winget:Git.Git" = "latest"
 "winget:Microsoft.PowerShell" = "latest"
 "winget:Microsoft.VisualStudioCode" = "latest"
