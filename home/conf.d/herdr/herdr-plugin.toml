@@ -1,0 +1,22 @@
+# Popups that the scripts here open; herdr opens one from a script only for a plugin. Linked by setup:herdr.
+id = "dotfiles.keys"
+name = "Rex's keys"
+version = "1.0.0"
+min_herdr_version = "0.9.5"
+platforms = ["linux", "macos"]
+
+[[panes]]
+id = "shell"
+title = "Shell"
+placement = "popup"
+width = "80%"
+height = "80%"
+command = ["sh", "-c", "exec \"${SHELL:-sh}\""]
+
+[[panes]]
+id = "lazygit"
+title = "Lazygit"
+placement = "popup"
+width = "90%"
+height = "90%"
+command = ["lazygit"]

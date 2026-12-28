@@ -34,7 +34,7 @@ in the way of a link are moved to `~/.local/state/mise/dotfiles-backups`. The op
 
 | To | Do |
 | --- | --- |
-| Change a config (zsh, Neovim, zellij, herdr...) | Edit it; the change is live, and shows in `git diff` |
+| Change a config (zsh, Neovim, herdr, Rex...) | Edit it; the change is live, and shows in `git diff` |
 | Add a tool or package | Add it to `home/`, then `mise bootstrap` |
 | See what a change would do | `mise bootstrap --dry-run` |
 | Upgrade everything not pinned | `mise run upgrade` |

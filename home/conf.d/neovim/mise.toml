@@ -1,6 +1,5 @@
 #:schema https://mise.jdx.dev/schema/mise.json
 [tools]
 fd = "latest"
-lazygit = "latest"
 neovim = "latest"
 tree-sitter = "latest" # nvim-treesitter builds its parsers with it
