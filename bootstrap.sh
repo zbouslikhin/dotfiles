@@ -81,11 +81,6 @@ mise bootstrap --yes --force-dotfiles
 mise cache clear
 
 # --- 6. Claude Code add-ons that need the tools above ---------------------------
-# File tree side pane (public mod). HTTPS, not the owner/repo shorthand, which clones over SSH
-# when a key exists.
-mise exec -- claude plugin marketplace add https://github.com/data-goblin/claude-code-filetree.git ||
-  mise exec -- claude plugin marketplace update claude-code-filetree
-mise exec -- claude plugin install filetree@claude-code-filetree
 # Lets herdr show each Claude session's state (adds a hook to ~/.claude/settings.json). macOS has no herdr.
 if [ "$(uname)" = Linux ]; then
   mise exec -- herdr integration install claude
