@@ -5,8 +5,9 @@ linked to `~/.config/mise`, so it is mise's global config on every machine.
 
 - `home/config.toml`: common tools, and the per-machine switches in `[vars]`.
 - `home/conf.d/<module>/`: one program or topic each. `mise.toml` loads everywhere; `mise.unix.toml`,
-  `mise.linux.toml`, `mise.macos.toml`, `mise.windows.toml`, `mise.wsl.toml` and `mise.desktop.toml`
-  (Ubuntu with a screen) only there. The program's own config files sit next to them.
+  `mise.linux.toml`, `mise.macos.toml`, `mise.windows.toml`, `mise.wsl.toml`, `mise.desktop.toml`
+  (Ubuntu with a screen), `mise.work.toml` and `mise.personal.toml` (profiles) only there. The
+  program's own config files sit next to them.
 - `home/lib/`: code shared by the setup scripts.
 
 ## Rules

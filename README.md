@@ -19,7 +19,7 @@ Windows restart, restart and run it again.
 It then sets up Windows itself from a second clone, `%USERPROFILE%\dotfiles`: apps, PowerShell 7,
 Terminal, Neovim and VS Code. Turn on Developer Mode first (Settings, search "developer"), or single
 files such as the PowerShell profile are copied instead of linked. To set up only WSL, run
-`$env:DOTFILES_WINDOWS = 'false'` before it.
+`$env:DOTFILES_WINDOWS = 'false'` before it; to set up only Windows, `$env:DOTFILES_WSL = 'false'`.
 
 **macOS / Linux:**
 ```bash
@@ -43,6 +43,12 @@ in the way of a link are moved to `~/.local/state/mise/dotfiles-backups`. The op
 
 `home/conf.d` has one folder per program; [AGENTS.md](AGENTS.md) explains the layout. Settings for one
 machine only go in `home/config.local.toml`, which is not committed.
+
+Two profiles are off by default. To turn one on, list it in `home/miserc.local.toml`, for example
+`env = ["work"]` (keep `"desktop"` in the list on desktop Ubuntu), then run `mise bootstrap`:
+
+- `work`: AWS CLI, Ansible, Packer, Terraform and QEMU.
+- `personal`: games and hobby apps, on Windows.
 
 The Claude Code mods are the private `zaid-mods` repo, cloned over SSH to `~/.claude/zaid-mods` and
 pulled to its latest `main` on every run. Without access to it, set `claude_mods = "false"` under
