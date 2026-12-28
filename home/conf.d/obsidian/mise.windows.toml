@@ -1,0 +1,6 @@
+#:schema https://mise.jdx.dev/schema/mise.json
+# The app itself is in ../windows.
+[tasks."setup:obsidian"]
+description = "Add the Local REST API plugin to every Obsidian vault"
+# Double quotes: Windows' cmd takes single ones as part of the path.
+run = 'bun "{{ config_root }}/setup.ts"'

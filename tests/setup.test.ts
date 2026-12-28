@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { $ } from 'bun';
 import { extensionId, isInstalled, request } from '../home/conf.d/browser-extensions/setup.ts';
+import { findVaults, hasPlugin, install } from '../home/conf.d/obsidian/setup.ts';
 import { cloneOrPull, isEnabled } from '../home/lib/setup.ts';
 
 test('a switch is only ever true or false', () => {
@@ -64,5 +65,30 @@ test('every module folder holds a mise file', async () => {
   for (const module of await readdir(modules)) {
     const files = await readdir(join(modules, module));
     expect(files.some((file) => /^mise(\.\w+)?\.toml$/.test(file))).toBe(true);
+  }
+});
+
+test('the Obsidian plugin goes into the vaults that exist, next to the plugins already on', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'dotfiles-test-'));
+  try {
+    const [used, fresh] = [join(root, 'used'), join(root, 'fresh')];
+    await Bun.write(join(used, '.obsidian', 'community-plugins.json'), '["dataview"]');
+    await mkdir(fresh);
+    const registry = join(root, 'obsidian.json');
+    expect(await findVaults(registry)).toEqual([]);
+    const vaults = { a: { path: used }, b: { path: fresh }, c: { path: join(root, 'gone') } };
+    await Bun.write(registry, JSON.stringify({ vaults }));
+    expect(await findVaults(registry)).toEqual([used, fresh]);
+
+    const enabled = (vault: string) => Bun.file(join(vault, '.obsidian', 'community-plugins.json')).json();
+    for (const vault of [used, fresh]) {
+      expect(hasPlugin(vault)).toBe(false);
+      await install(vault, new Map([['manifest.json', new TextEncoder().encode('{}')]]));
+      expect(hasPlugin(vault)).toBe(true);
+    }
+    expect(await enabled(used)).toEqual(['dataview', 'obsidian-local-rest-api']);
+    expect(await enabled(fresh)).toEqual(['obsidian-local-rest-api']);
+  } finally {
+    await rm(root, { recursive: true });
   }
 });

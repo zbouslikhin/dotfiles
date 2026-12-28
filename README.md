@@ -72,6 +72,12 @@ Tabs to Obsidian's source is in `home/conf.d/chromium/extensions`. After a chang
 `manifest.json`, run `mise bootstrap` and restart Helium. Its signing key is made on each machine, in
 `~/.local/share/tabs-to-obsidian`; keep it, or the extension comes back as a new one.
 
+## Obsidian
+
+On macOS, Windows and desktop Ubuntu, `mise bootstrap` adds the Local REST API plugin, which is also an MCP
+server, to every vault Obsidian has opened. Restart Obsidian after. On a new machine, open a vault first, then
+run `mise run setup:obsidian`. A vault that has the plugin is left alone; Obsidian updates it.
+
 ## Stream Deck
 
 On WSL, `mise bootstrap` installs Claude Agents, a Stream Deck plugin from the private
