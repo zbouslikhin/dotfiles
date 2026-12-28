@@ -9,7 +9,6 @@
 "winget:Flow-Launcher.Flow-Launcher" = "latest"
 "winget:ImputNet.Helium" = "latest"
 "winget:Obsidian.Obsidian" = "latest"
-"winget:Skillbrains.Lightshot" = "latest"
 "winget:Spotify.Spotify" = "latest"
 # Development; command-line tools come from [tools]
 "winget:Docker.DockerDesktop" = "latest"
