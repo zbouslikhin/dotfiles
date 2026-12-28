@@ -7,4 +7,5 @@
 
 [tasks."setup:font"]
 description = "Install Hack Nerd Font for this user"
-run = "bun '{{ config_root }}/setup.ts'"
+# Double quotes: Windows' cmd takes single ones as part of the path.
+run = 'bun "{{ config_root }}/setup.ts"'

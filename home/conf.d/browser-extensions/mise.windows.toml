@@ -2,4 +2,5 @@
 # Extensions for Helium, the main browser; the list is in setup.ts.
 [tasks."setup:browser-extensions"]
 description = "Add the extensions to Helium"
-run = "bun '{{ config_root }}/setup.ts'"
+# Double quotes: Windows' cmd takes single ones as part of the path.
+run = 'bun "{{ config_root }}/setup.ts"'
