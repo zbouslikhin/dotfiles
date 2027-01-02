@@ -1,6 +1,6 @@
 #:schema https://mise.jdx.dev/schema/mise.json
-# SolidCraft's app, and `solidcraft-cli`, whose MCP server agents design in; the app doesn't put it on
-# PATH. mise.linux.toml says how to register the server.
+# SolidCraft's app, and `solidcraft-cli`, which the product-design plugin's MCP server runs; the app
+# doesn't put it on PATH.
 [tools."github:tangency-labs/solidcraft"]
 version = "latest"
 asset_pattern = "solidcraft-cli-{version}-macos-aarch64.zip"
