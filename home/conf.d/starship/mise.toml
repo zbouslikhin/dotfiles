@@ -1,0 +1,4 @@
+#:schema https://mise.jdx.dev/schema/mise.json
+# The prompt in zsh and PowerShell.
+[dotfiles]
+"~/.config/starship.toml" = "starship.toml"

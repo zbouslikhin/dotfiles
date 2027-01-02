@@ -1,27 +1,33 @@
 {
+  "profiles": [
+    {
+      "updates": "{574e775e-4f2a-5b96-ac1e-a2962a402336}",
+      "commandline": "pwsh.exe -NoLogo -NoProfileLoadTime"
+    }
+  ],
   "schemes": [
     {
-      "name": "One Half Dark (modded)",
-      "background": "#001B26",
-      "foreground": "#DCDFE4",
-      "cursorColor": "#FFFFFF",
-      "selectionBackground": "#FFFFFF",
-      "black": "#282C34",
-      "blue": "#61AFEF",
-      "cyan": "#56B6C2",
-      "green": "#98C379",
-      "purple": "#C678DD",
-      "red": "#E06C75",
-      "white": "#DCDFE4",
-      "yellow": "#E5C07B",
-      "brightBlack": "#5A6374",
-      "brightBlue": "#61AFEF",
-      "brightCyan": "#56B6C2",
-      "brightGreen": "#98C379",
-      "brightPurple": "#C678DD",
-      "brightRed": "#E06C75",
-      "brightWhite": "#DCDFE4",
-      "brightYellow": "#E5C07B"
+      "name": "Nord (dotfiles)",
+      "background": "#2E3440",
+      "foreground": "#E5E9F0",
+      "cursorColor": "#EBCB8B",
+      "selectionBackground": "#4C566A",
+      "black": "#3B4252",
+      "blue": "#88C0D0",
+      "cyan": "#8FBCBB",
+      "green": "#A3BE8C",
+      "purple": "#C9A6C4",
+      "red": "#EE9AA2",
+      "white": "#E5E9F0",
+      "yellow": "#EBCB8B",
+      "brightBlack": "#A3AEC2",
+      "brightBlue": "#9CCFDD",
+      "brightCyan": "#A9D3D1",
+      "brightGreen": "#B7D0A1",
+      "brightPurple": "#D9BBD4",
+      "brightRed": "#F5B0B7",
+      "brightWhite": "#ECEFF4",
+      "brightYellow": "#F2D9A4"
     }
   ]
 }

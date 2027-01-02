@@ -8,7 +8,9 @@ Set-PSReadLineKeyHandler -Key DownArrow -Function HistorySearchForward
 
 Set-Alias ff fzf
 Remove-Item Alias:ls -ErrorAction SilentlyContinue
-function ls { eza --long --header --icons=auto @args }
+# Sizes and dates stay in the background, and README and the like look like any file.
+$env:EZA_COLORS = 'da=90:sn=90:sb=90:xx=90:bu=0'
+function ls { eza --long --no-permissions --no-user --group-directories-first --classify --time-style=relative @args }
 function lsa { ls --all @args }
 function la { eza -a @args }
 function ll { eza -l @args }
@@ -26,4 +28,8 @@ function y {
 
 (&zoxide init powershell) | Out-String | Invoke-Expression
 (&carapace _carapace powershell) | Out-String | Invoke-Expression
-(&starship init powershell) | Out-String | Invoke-Expression
+# The full script at once: without the flag, starship starts itself a second time.
+(&starship init powershell --print-full-init) | Out-String | Invoke-Expression
+# A command that has run keeps only its arrow.
+function Invoke-Starship-TransientFunction { "`n`e[90m❯`e[0m " }
+Enable-TransientPrompt
