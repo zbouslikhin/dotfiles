@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import { $ } from 'bun';
 import { extensionId, isInstalled, request } from '../home/conf.d/browser-extensions/setup.ts';
 import { findVaults, hasPlugin, install } from '../home/conf.d/obsidian/setup.ts';
+import { applyConfig, missing } from '../home/conf.d/personal/setup.ts';
 import { cloneOrPull, isEnabled } from '../home/lib/setup.ts';
 
 test('a switch is only ever true or false', () => {
@@ -88,6 +89,31 @@ test('the Obsidian plugin goes into the vaults that exist, next to the plugins a
     }
     expect(await enabled(used)).toEqual(['dataview', 'obsidian-local-rest-api']);
     expect(await enabled(fresh)).toEqual(['obsidian-local-rest-api']);
+  } finally {
+    await rm(root, { recursive: true });
+  }
+});
+
+test('only the apps Windows does not list are missing', () => {
+  const names = (installed: string[]) => missing(installed).map((app) => app.name);
+  expect(names([])).toEqual(['Equalizer APO', 'NVIDIA app', 'Razer Synapse', 'Sonnox Soften']);
+  expect(names(['NVIDIA GeForce Experience 3.28.0.417', 'Razer Synapse', 'Sonnox Soften 1.00.0.6004'])).toEqual([
+    'Equalizer APO',
+  ]);
+});
+
+test('the equalizer config replaces another one once, and keeps it', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'dotfiles-test-'));
+  try {
+    await mkdir(`${root}/config`);
+    await Bun.write(`${root}/ours.txt`, 'Preamp: -8 dB\n');
+    await Bun.write(`${root}/config/config.txt`, 'Preamp: 0 dB\r\n');
+    expect(await applyConfig(`${root}/ours.txt`, `${root}/config`)).toBe(true);
+    expect(await applyConfig(`${root}/ours.txt`, `${root}/config`)).toBe(false);
+    expect(await Bun.file(`${root}/config/config.txt`).text()).toBe('Preamp: -8 dB\n');
+    expect(await Bun.file(`${root}/config/config.before-dotfiles.txt`).text()).toBe('Preamp: 0 dB\r\n');
+    await Bun.write(`${root}/config/config.txt`, 'Preamp: -8 dB\r\n');
+    expect(await applyConfig(`${root}/ours.txt`, `${root}/config`)).toBe(false);
   } finally {
     await rm(root, { recursive: true });
   }

@@ -1,10 +1,19 @@
 #:schema https://mise.jdx.dev/schema/mise.json
-# Games and hobby apps, on Windows. Loads only where miserc.local.toml has env = ["personal"].
+# Games, chat and hobby apps, on Windows. Loads only where miserc.local.toml has env = ["personal"].
 [bootstrap.packages]
+"winget:9NKSQGP7F2NH" = "latest" # WhatsApp; only the Microsoft Store has it
 "winget:Anki.Anki" = "latest"
 "winget:ArduinoSA.IDE.stable" = "latest"
 "winget:Blizzard.BattleNet" = "latest"
 "winget:Creality.CrealityPrint" = "latest"
+"winget:dev47apps.DroidCam" = "latest"
+"winget:Discord.Discord" = "latest"
 "winget:Elgato.StreamDeck" = "latest"
-"winget:FocusriteAudioEngineeringLtd.FocusriteControl" = "latest"
+"winget:FocusriteAudioEngineeringLtd.FocusriteControl2" = "latest" # Scarlett 4th gen; the first Control is for older ones
+"winget:RiotGames.LeagueOfLegends.EUW" = "latest" # brings the Riot Client, which installs the other games
 "winget:Valve.Steam" = "latest"
+
+[tasks."setup:personal"]
+description = "Apply the Equalizer APO config, and list the apps to install by hand (Windows)"
+# Double quotes: Windows' cmd takes single ones as part of the path.
+run = 'bun "{{ config_root }}/setup.ts"'

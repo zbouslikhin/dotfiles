@@ -1,0 +1,4 @@
+# Deep bass without clipping, for headphones on the Focusrite Scarlett 4i4.
+# From the dotfiles: change it there, or the next `mise bootstrap` puts this version back.
+Preamp: -8 dB
+GraphicEQ: 25 6; 40 7.5; 63 5; 100 3; 160 1; 250 2.5; 400 3; 630 2; 1000 0; 1600 0; 2500 0; 4000 1.5; 6300 1.5; 10000 0; 16000 0
