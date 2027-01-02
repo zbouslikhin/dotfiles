@@ -21,3 +21,12 @@
 # CAD
 "winget:KiCad.KiCad" = "latest"
 "winget:bherbruck.SolidCraft" = "latest"
+# Only with the work or the personal profile
+"winget:Mozilla.Firefox" = { env = ["personal", "work"] }
+"winget:RARLab.WinRAR" = { env = ["personal", "work"] }
+"winget:Skillbrains.Lightshot" = { env = ["personal", "work"] }
+"winget:VideoLAN.VLC" = { env = ["personal", "work"] }
+# These come without a compiler: tick "Desktop development with C++" in the Visual Studio Installer.
+# mise's `override` can ask for it, but WinGet's mise (2026.12.15) is too old for that option.
+"winget:Microsoft.VisualStudio.2022.BuildTools" = { env = ["personal", "work"] }
+"winget:Microsoft.VisualStudio.2022.Community" = { env = ["personal", "work"] }

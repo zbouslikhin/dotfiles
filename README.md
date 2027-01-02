@@ -48,7 +48,11 @@ Two profiles are off by default. To turn one on, list it in `home/miserc.local.t
 `env = ["work"]` (keep `"desktop"` in the list on desktop Ubuntu), then run `mise bootstrap`:
 
 - `work`: AWS CLI, Ansible, Packer, Terraform and QEMU.
-- `personal`: games and hobby apps, on Windows.
+- `personal`: games, chat and hobby apps, on Windows. It also applies `home/conf.d/personal/equalizer-apo.txt`
+  to Equalizer APO, and lists the apps WinGet can't install, with where to get them.
+
+On Windows, both also add Firefox, VLC, WinRAR, Lightshot, and Visual Studio 2022 and its Build Tools
+(add C++ in the Visual Studio Installer).
 
 The Claude Code mods are the private `zaid-mods` repo, cloned over SSH to `~/.claude/zaid-mods` and
 pulled to its latest `main` on every run. Without access to it, set `claude_mods = "false"` under
