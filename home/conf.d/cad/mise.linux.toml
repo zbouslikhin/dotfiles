@@ -1,9 +1,7 @@
 #:schema https://mise.jdx.dev/schema/mise.json
 # SolidCraft, the CAD tool product-design drives, from the vendor's release files.
-# Its MCP server, `solidcraft-cli mcp`, is what agents design in; `solidcraft` opens the window
-# (bin/solidcraft).
-# Headless, SolidCraft's pictures need SOLIDCRAFT_GPU=cpu. Register the MCP server once:
-#   claude mcp add -s user solidcraft -e SOLIDCRAFT_GPU=cpu -- solidcraft-cli mcp
+# `solidcraft` opens the window (bin/solidcraft). Agents design through the product-design plugin, which
+# brings the MCP server and runs `solidcraft-cli` from PATH; don't register one in Claude Code as well.
 [tools."github:tangency-labs/solidcraft"]
 version = "latest"
 filter_bins = ["solidcraft-cli"] # `solidcraft` is ours, below
