@@ -4,13 +4,37 @@
   "profiles": {
     "defaults": {
       "bellStyle": "none",
-      "colorScheme": "One Half Dark (modded)",
+      "colorScheme": "Nord (dotfiles)",
+      "cursorShape": "bar",
       "font": {
+        "cellHeight": "1.3",
         "face": "Hack Nerd Font",
-        "size": 11,
-        "weight": "thin"
+        "size": 12,
+        "weight": "bold"
       },
+      "opacity": 80,
+      "padding": "20, 14",
+      "scrollbarState": "hidden",
       "useAcrylic": true
     }
-  }
+  },
+  "theme": "Glass",
+  "themes": [
+    {
+      "name": "Glass",
+      "tab": {
+        "background": "terminalBackground",
+        "showCloseButton": "hover",
+        "unfocusedBackground": "#00000000"
+      },
+      "tabRow": {
+        "background": "#242933CC",
+        "unfocusedBackground": "#242933CC"
+      },
+      "window": {
+        "applicationTheme": "dark"
+      }
+    }
+  ],
+  "useAcrylicInTabRow": true
 }

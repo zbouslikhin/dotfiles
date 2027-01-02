@@ -1,0 +1,54 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+# Where you are on the left, how the last command went on the right, and the input on its own line.
+# Colours are the terminal's own, so the prompt follows its scheme.
+format = '$directory$git_branch$git_state$git_status$fill$status$cmd_duration$time$line_break$character'
+
+[directory]
+format = '[$path]($style)[$read_only](red)  '
+read_only = ' read-only'
+style = 'bold blue'
+truncate_to_repo = false
+truncation_length = 4
+truncation_symbol = '.../'
+
+[git_branch]
+format = '[$branch]($style)  '
+style = 'bright-black'
+
+[git_state]
+format = '[$state( $progress_current/$progress_total)]($style)  '
+style = 'red'
+
+[git_status]
+format = '([$conflicted$staged$modified$renamed$deleted$untracked$ahead_behind]($style))'
+style = 'yellow'
+ahead = '$count to push  '
+behind = '$count to pull  '
+conflicted = '$count in conflict  '
+deleted = '$count deleted  '
+diverged = '$ahead_count to push  $behind_count to pull  '
+modified = '$count changed  '
+renamed = '$count renamed  '
+staged = '$count staged  '
+stashed = ''
+untracked = '$count new  '
+
+[fill]
+symbol = ' '
+
+[status]
+disabled = false
+format = '[failed $status]($style)   '
+style = 'red'
+
+# Only when it was slow
+[cmd_duration]
+format = '[$duration]($style)   '
+min_time = 1000
+style = 'bright-black'
+
+[time]
+disabled = false
+format = '[$time]($style)'
+style = 'bright-black'
+time_format = '%H:%M'

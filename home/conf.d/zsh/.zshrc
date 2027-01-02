@@ -55,7 +55,9 @@ fi
 source <(carapace _carapace zsh)
 
 alias ff=fzf
-alias ls='eza --long --header --icons=auto'
+# Sizes and dates stay in the background, and README and the like look like any file.
+export EZA_COLORS='da=90:sn=90:sb=90:xx=90:bu=0'
+alias ls='eza --long --no-permissions --no-user --group-directories-first --classify --time-style=relative'
 alias la='eza -a'
 alias ll='eza -l'
 alias lla='eza -la'
