@@ -1,0 +1,3 @@
+# The sound as it is, only turned down to about Deep bass's loudness.
+# From the dotfiles: change it there, or the next `mise bootstrap` puts this version back.
+Preamp: -6 dB

@@ -1,0 +1,6 @@
+#:schema https://mise.jdx.dev/schema/mise.json
+# The Stream Deck app itself is in ../personal.
+[tasks."setup:streamdeck"]
+description = "Install Agent Deck, the Stream Deck plugin (Windows)"
+# Double quotes: Windows' cmd takes single ones as part of the path.
+run = 'bun "{{ config_root }}/setup.ts"'

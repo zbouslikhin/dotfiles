@@ -6,7 +6,8 @@ import { join } from 'node:path';
 import { $ } from 'bun';
 import { extensionId, isInstalled, request } from '../home/conf.d/browser-extensions/setup.ts';
 import { findVaults, hasPlugin, install } from '../home/conf.d/obsidian/setup.ts';
-import { applyConfig, missing } from '../home/conf.d/personal/setup.ts';
+import { applyPresets, missing } from '../home/conf.d/personal/setup.ts';
+import { isSame } from '../home/conf.d/streamdeck/setup.ts';
 import { cloneOrPull, isEnabled } from '../home/lib/setup.ts';
 
 test('a switch is only ever true or false', () => {
@@ -102,18 +103,44 @@ test('only the apps Windows does not list are missing', () => {
   ]);
 });
 
-test('the equalizer config replaces another one once, and keeps it', async () => {
+test('the presets are copied, the chosen one stays, and the first config replaced is kept', async () => {
   const root = await mkdtemp(join(tmpdir(), 'dotfiles-test-'));
   try {
-    await mkdir(`${root}/config`);
-    await Bun.write(`${root}/ours.txt`, 'Preamp: -8 dB\n');
-    await Bun.write(`${root}/config/config.txt`, 'Preamp: 0 dB\r\n');
-    expect(await applyConfig(`${root}/ours.txt`, `${root}/config`)).toBe(true);
-    expect(await applyConfig(`${root}/ours.txt`, `${root}/config`)).toBe(false);
-    expect(await Bun.file(`${root}/config/config.txt`).text()).toBe('Preamp: -8 dB\n');
-    expect(await Bun.file(`${root}/config/config.before-dotfiles.txt`).text()).toBe('Preamp: 0 dB\r\n');
-    await Bun.write(`${root}/config/config.txt`, 'Preamp: -8 dB\r\n');
-    expect(await applyConfig(`${root}/ours.txt`, `${root}/config`)).toBe(false);
+    const [ours, config] = [`${root}/ours`, `${root}/config/config.txt`];
+    const text = (path: string) => Bun.file(path).text();
+    await Bun.write(`${ours}/Deep bass.txt`, 'Preamp: -8 dB\n');
+    await Bun.write(`${ours}/Flat.txt`, 'Preamp: -6 dB\n');
+    await Bun.write(config, 'Preamp: 0 dB\r\n');
+    expect(await applyPresets(ours, `${root}/config`)).toBe(true);
+    expect(await text(config)).toContain('Include: presets\\Deep bass.txt\n');
+    expect(await text(`${root}/config/presets/Flat.txt`)).toBe('Preamp: -6 dB\n');
+    expect(await applyPresets(ours, `${root}/config`)).toBe(false);
+
+    await Bun.write(config, 'Include: presets\\Flat.txt\r\n');
+    await Bun.write(`${ours}/Flat.txt`, 'Preamp: -5 dB\n');
+    expect(await applyPresets(ours, `${root}/config`)).toBe(true);
+    expect(await text(config)).toBe('Include: presets\\Flat.txt\r\n');
+    expect(await text(`${root}/config/presets/Flat.txt`)).toBe('Preamp: -5 dB\n');
+
+    await Bun.write(config, 'Include: presets\\Gone.txt\n');
+    expect(await applyPresets(ours, `${root}/config`)).toBe(true);
+    expect(await text(`${root}/config/config.before-dotfiles.txt`)).toBe('Preamp: 0 dB\r\n');
+  } finally {
+    await rm(root, { recursive: true });
+  }
+});
+
+test('two folders are the same only with the same files and contents', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'dotfiles-test-'));
+  try {
+    for (const folder of ['a', 'b']) await Bun.write(`${root}/${folder}/bin/plugin.js`, 'one');
+    expect(await isSame(`${root}/a`, `${root}/b`)).toBe(true);
+    await Bun.write(`${root}/b/bin/plugin.js`, 'two');
+    expect(await isSame(`${root}/a`, `${root}/b`)).toBe(false);
+    await Bun.write(`${root}/b/bin/plugin.js`, 'one');
+    await Bun.write(`${root}/b/extra`, '');
+    expect(await isSame(`${root}/a`, `${root}/b`)).toBe(false);
+    expect(await isSame(`${root}/a`, `${root}/gone`)).toBe(false);
   } finally {
     await rm(root, { recursive: true });
   }

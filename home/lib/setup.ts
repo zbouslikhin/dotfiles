@@ -18,7 +18,7 @@ export function warn(message: string): void {
 }
 
 /** A Windows folder from its environment variable, as a WSL path; undefined if Windows can't say. */
-export async function windowsFolder(variable: 'APPDATA' | 'LOCALAPPDATA'): Promise<string | undefined> {
+export async function windowsFolder(variable: 'LOCALAPPDATA'): Promise<string | undefined> {
   const cmd = '/mnt/c/Windows/System32/cmd.exe';
   const result = await $`${cmd} /c echo %${variable}%`.cwd('/mnt/c').quiet().nothrow();
   const path = result.stdout.toString().trim();
