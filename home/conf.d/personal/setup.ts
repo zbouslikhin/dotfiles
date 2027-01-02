@@ -1,6 +1,6 @@
-// Apps WinGet can't install, or can't tell are installed: say which are missing. Then Equalizer APO's config.
+// Apps WinGet can't install, or can't tell are installed: say which are missing. Then Equalizer APO's presets.
 import { existsSync } from 'node:fs';
-import { copyFile } from 'node:fs/promises';
+import { copyFile, mkdir, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { $ } from 'bun';
 import { info, warn } from '../../lib/setup.ts';
@@ -17,6 +17,9 @@ const byHand = [
   // Comes with the Scarlett: the download and its licence are in the Focusrite account.
   { name: 'Sonnox Soften', installed: /^Sonnox Soften/, from: 'https://customer.focusritegroup.com/' },
 ];
+
+/** The preset a new machine starts with. */
+const FIRST = 'Deep bass.txt';
 
 export function missing(installed: string[]): typeof byHand {
   return byHand.filter((app) => !installed.some((name) => app.installed.test(name)));
@@ -37,22 +40,40 @@ async function installedApps(): Promise<string[]> {
   return names;
 }
 
-/** A copy: the sound service can't follow a link into the user's folder. False when it's already this one. */
-export async function applyConfig(source: string, folder: string): Promise<boolean> {
-  const target = join(folder, 'config.txt');
-  const read = async (path: string) => (await Bun.file(path).text()).replaceAll('\r\n', '\n');
-  if (existsSync(target)) {
-    if ((await read(target)) === (await read(source))) return false;
-    await copyFile(target, join(folder, 'config.before-dotfiles.txt'));
+/**
+ * Copies our presets next to Equalizer APO's config.txt, which includes the one in use: the Stream Deck switches
+ * that line. Copies, as the sound service can't follow a link into the user's folder. A config.txt that already
+ * includes a preset keeps it; another one is replaced, and the first one replaced is kept. False if nothing changed.
+ */
+export async function applyPresets(source: string, folder: string): Promise<boolean> {
+  const presets = join(folder, 'presets');
+  const config = join(folder, 'config.txt');
+  const read = async (path: string) => (existsSync(path) ? await Bun.file(path).text() : undefined);
+  let isChanged = false;
+  await mkdir(presets, { recursive: true });
+  for (const file of await readdir(source)) {
+    const ours = await Bun.file(join(source, file)).text();
+    if ((await read(join(presets, file))) === ours) continue;
+    await Bun.write(join(presets, file), ours);
+    isChanged = true;
   }
-  await copyFile(source, target);
+
+  const current = await read(config);
+  const chosen = /^[ \t]*Include:[ \t]*presets\\(.+?)[ \t]*$/m.exec(current ?? '')?.[1];
+  if (chosen !== undefined && existsSync(join(presets, chosen))) return isChanged;
+  const backup = join(folder, 'config.before-dotfiles.txt');
+  if (current !== undefined && !existsSync(backup)) await copyFile(config, backup);
+  await Bun.write(
+    config,
+    `# The preset in use. From the dotfiles; the Stream Deck changes it.\nInclude: presets\\${FIRST}\n`,
+  );
   return true;
 }
 
 if (import.meta.main && process.platform === 'win32') {
   for (const app of missing(await installedApps())) warn(`${app.name} is not installed; get it from ${app.from}`);
   const folder = join(process.env['ProgramFiles'] ?? 'C:\\Program Files', 'EqualizerAPO', 'config');
-  if (existsSync(folder) && (await applyConfig(join(import.meta.dir, 'equalizer-apo.txt'), folder))) {
-    info('Equalizer APO config applied; the previous one is config.before-dotfiles.txt next to it');
+  if (existsSync(folder) && (await applyPresets(join(import.meta.dir, 'presets'), folder))) {
+    info('Equalizer APO presets applied');
   }
 }

@@ -10,7 +10,6 @@ idiomatic_version_file_enable_tools = ["node"]
 # Per-machine switches; override them in config.local.toml, which is not committed.
 [vars]
 claude_mods = "true" # the private zaid-mods repo
-streamdeck = "true" # the Claude Agents Stream Deck plugin (WSL)
 chromium = "true" # copy the browser extensions to Windows (WSL)
 
 [tools]

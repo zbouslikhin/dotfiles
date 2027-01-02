@@ -48,8 +48,9 @@ Two profiles are off by default. To turn one on, list it in `home/miserc.local.t
 `env = ["work"]` (keep `"desktop"` in the list on desktop Ubuntu), then run `mise bootstrap`:
 
 - `work`: AWS CLI, Ansible, Packer, Terraform and QEMU.
-- `personal`: games, chat and hobby apps, on Windows. It also applies `home/conf.d/personal/equalizer-apo.txt`
-  to Equalizer APO, and lists the apps WinGet can't install, with where to get them.
+- `personal`: games, chat and hobby apps, on Windows. It also copies the presets in `home/conf.d/personal/presets`
+  to Equalizer APO, installs the [Stream Deck plugin](#stream-deck), and lists the apps WinGet can't install,
+  with where to get them.
 
 On Windows, both also add Firefox, VLC, WinRAR, Lightshot, and Visual Studio 2022 and its Build Tools
 (add C++ in the Visual Studio Installer).
@@ -84,11 +85,11 @@ run `mise run setup:obsidian`. A vault that has the plugin is left alone; Obsidi
 
 ## Stream Deck
 
-On WSL, `mise bootstrap` installs Claude Agents, a Stream Deck plugin from the private
-[streamdeck-workflow](https://github.com/zbouslikhin/streamdeck-workflow) repo: one key per
-Claude agent running in herdr. It goes to `%APPDATA%\Elgato\StreamDeck\Plugins`, and Stream Deck
-is restarted when the plugin changed. Nothing happens if Stream Deck isn't installed, or if a
-development link is in its place.
+With the `personal` profile on Windows, `mise bootstrap` installs Agent Deck, a Stream Deck plugin from the
+private [streamdeck-workflow](https://github.com/zbouslikhin/streamdeck-workflow) repo: one key per coding agent
+running in herdr, and a second page to switch Equalizer APO's preset. It goes to
+`%APPDATA%\Elgato\StreamDeck\Plugins`, and Stream Deck is restarted when the plugin changed. It's skipped if Stream
+Deck isn't installed, if Windows has no SSH access to the repo, or if a development link is in its place.
 
-Each run takes the latest plugin. To turn it off on a machine, set `streamdeck = "false"` under `[vars]`
-in `home/config.local.toml`; the private repo is then never fetched.
+The presets are in `home/conf.d/personal/presets`. The one you chose stays on after a run. A `.txt` file you add to
+Equalizer APO's own `config\presets` folder shows up too; there is room for five.

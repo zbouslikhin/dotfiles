@@ -8,7 +8,7 @@
 #   DOTFILES_DIR     where the repo is cloned   (default: ~/dotfiles)
 #   DOTFILES_BRANCH  branch to clone            (default: main)
 #   DOTFILES_REPO    URL to clone from          (default: GitHub over HTTPS)
-#   DOTFILES_CLAUDE_MODS, DOTFILES_STREAMDECK, DOTFILES_CHROMIUM
+#   DOTFILES_CLAUDE_MODS, DOTFILES_CHROMIUM
 #                    "false" turns that part off on this machine (saved in home/config.local.toml)
 set -eu
 
@@ -67,7 +67,6 @@ if [ ! -e "$config/config.local.toml" ]; then
   {
     echo '[vars]'
     [ -z "${DOTFILES_CLAUDE_MODS:-}" ] || echo "claude_mods = \"$DOTFILES_CLAUDE_MODS\""
-    [ -z "${DOTFILES_STREAMDECK:-}" ] || echo "streamdeck = \"$DOTFILES_STREAMDECK\""
     [ -z "${DOTFILES_CHROMIUM:-}" ] || echo "chromium = \"$DOTFILES_CHROMIUM\""
   } >"$config/config.local.toml"
 fi

@@ -14,6 +14,6 @@
 "winget:Valve.Steam" = "latest"
 
 [tasks."setup:personal"]
-description = "Apply the Equalizer APO config, and list the apps to install by hand (Windows)"
+description = "Copy the Equalizer APO presets, and list the apps to install by hand (Windows)"
 # Double quotes: Windows' cmd takes single ones as part of the path.
 run = 'bun "{{ config_root }}/setup.ts"'
